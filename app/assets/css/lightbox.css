@@ -107,6 +107,7 @@
   overscroll-behavior: contain;
   scrollbar-width: none;
   touch-action: pan-x;
+  pointer-events: none;
 }
 
 .lightbox-categories::-webkit-scrollbar {
@@ -120,6 +121,8 @@
   align-items: center;
   margin: 0 auto;
   padding: 0 16px;
+  touch-action: pan-x;
+  pointer-events: auto;
 }
 
 .lightbox-categories button {
