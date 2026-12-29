@@ -99,6 +99,12 @@ export function usePhotoLightbox() {
       thumbSelector: '[data-lightbox-area]',
       bgOpacity: 0.96,
       returnFocus: false,
+      // On touch screens a tap on the dark background closes (PhotoSwipe only toggles its controls)
+      tapAction: (_point, event) => {
+        const { classList } = event.target as HTMLElement;
+        if (classList.contains('pswp__item') || classList.contains('pswp__zoom-wrap')) pswp.close();
+        else pswp.element?.classList.toggle('pswp--ui-visible');
+      },
       closeTitle: t('common.lightbox.close'),
       zoomTitle: t('common.lightbox.zoom'),
       arrowPrevTitle: t('common.lightbox.previous'),
