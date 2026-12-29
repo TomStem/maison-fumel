@@ -174,7 +174,12 @@ const images = [
         { src: '/images/huis/19-woonkamer-beneden-stoelen.webp' },
       ]"
     >
-      <p v-for="paragraph in paragraphs('page.the-house.info-card.the-house.content')" :key="paragraph">
+      <p
+        v-for="paragraph in paragraphs(
+          'page.the-house.info-card.the-house.content',
+        )"
+        :key="paragraph"
+      >
         {{ paragraph }}
       </p>
     </PageHeader>
@@ -196,10 +201,12 @@ const images = [
               alt=""
               loading="lazy"
               class="aspect-[4/3] w-full object-cover"
-            >
+            />
 
             <div class="px-4 pb-3.5 pt-4">
-              <h3 class="mb-2.5 font-serif text-[19px] font-semibold leading-[1.15] text-ink">
+              <h3
+                class="mb-2.5 font-serif text-[19px] font-semibold leading-[1.15] text-ink"
+              >
                 {{ $t(`page.the-house.${level.key}.header`) }}
               </h3>
 
@@ -218,6 +225,7 @@ const images = [
       <SectionGallery
         :images="images"
         header-text-key="page.home.photos.header"
+        show-view-all
       />
 
       <InfoCard
@@ -231,7 +239,12 @@ const images = [
           {{ $t('page.the-house.info-card.outside-pool.header') }}
         </template>
 
-        <p v-for="paragraph in paragraphs('page.the-house.info-card.outside-pool.content')" :key="paragraph">
+        <p
+          v-for="paragraph in paragraphs(
+            'page.the-house.info-card.outside-pool.content',
+          )"
+          :key="paragraph"
+        >
           {{ paragraph }}
         </p>
 
