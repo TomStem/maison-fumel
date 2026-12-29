@@ -6,10 +6,10 @@ defineOptions({
 });
 
 const images = [
-  { itemImageSrc: '/images/huis/13-keuken.webp' },
-  { itemImageSrc: '/images/huis/19-woonkamer-beneden-stoelen.webp' },
-  { itemImageSrc: '/images/huis/20-slaapkamer-bg.webp' },
-  { itemImageSrc: '/images/huis/28-slaapkamer-3-achterzijde.webp' },
+  '/images/huis/13-keuken.webp',
+  '/images/huis/19-woonkamer-beneden-stoelen.webp',
+  '/images/huis/20-slaapkamer-bg.webp',
+  '/images/huis/28-slaapkamer-3-achterzijde.webp',
 ];
 
 const facts = [

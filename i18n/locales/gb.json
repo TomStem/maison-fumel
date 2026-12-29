@@ -13,7 +13,16 @@
     },
     "common": {
         "check-availability": "Check availability",
-        "all-photos": "All photos"
+        "all-photos": "All photos",
+        "lightbox": {
+            "close": "Close",
+            "previous": "Previous photo",
+            "next": "Next photo",
+            "zoom": "Zoom in or out",
+            "error": "This photo could not be loaded",
+            "go-to-photo": "Go to photo {number}",
+            "categories": "Categories"
+        }
     },
     "page": {
         "home": {
@@ -216,7 +225,44 @@
                 "poolhouse": "Pool house",
                 "area": "Surroundings"
             },
-            "no-images": "No images found for this category"
+            "no-images": "No images found for this category",
+            "captions": {
+                "1-zwembad-en-achterkant-huis": "Pool with sun loungers and parasols, the house in the background",
+                "2-voorzijde-vanaf-pad": "The gravel path leading to the front of the house",
+                "3-voorzijde-vanaf-pad-halverwege": "The front of the house with blue shutters",
+                "5-zwembad-met-achterkant-huis": "Pool and lawn, the house in the background",
+                "6-zwembad-met-achterkant-huis": "The pool with sun loungers and parasols",
+                "7-achterzijde-met-terrassen": "The back of the house with terrace and blue shutters",
+                "8-achterzijde-pad-zwembad": "Gravel path alongside the house, the pool in the background",
+                "9-terras-zicht-op-zwembad": "Terrace under a parasol with wicker chairs and a view of the pool",
+                "10-terras-met-meubilair": "Terrace with lounge furniture and parasol",
+                "11-zwembad-vanaf-huis-gezien": "The pool with sun loungers and parasols, seen from the house",
+                "34-1-achtertuin": "The spacious back garden with lawn and trees",
+                "36-laadunit-ev": "Charging point for electric cars",
+                "12-keuken": "Kitchen with blue cabinets and a wooden table with bar stools",
+                "13-keuken": "Kitchen with blue cabinets and a retro-style fridge",
+                "14-keuken": "Wooden work table and retro-style fridge in the kitchen",
+                "15-entree-eetkamer": "Dining room with wooden table and seating area, by the entrance",
+                "16-woonkamer-boven": "Seating area with white sofa, coffee table and wrought-iron chairs",
+                "17-woonkamer-boven-eetkamer": "Living room looking towards the dining area",
+                "18-woonkamer-beneden": "Sitting room with cane armchairs and doors to the outside",
+                "19-woonkamer-beneden-stoelen": "Cane armchairs by the natural stone wall",
+                "20-slaapkamer-bg": "Bedroom with double bed and wooden floor",
+                "21-slaapkamer-bg": "Bedroom with double bed and wardrobe",
+                "24-slaapkamer-1-verdieping-voorzijde": "Bedroom with double bed and wicker chair",
+                "25-slaapkamer-1-verdieping-voorzijde": "Bedroom with double bed and white wardrobe",
+                "27-slaapkamer-2-verdieping-voorzijde-oud": "Bedroom with wooden bed and dressing table",
+                "28-slaapkamer-3-achterzijde": "Bedroom with white double bed and chest of drawers",
+                "29-slaapkamer-3-achterzijde": "Bedroom with cushions and framed artwork on the wall",
+                "31-slaapkamer-3-achterzijde": "Bedroom with window, chest of drawers and wooden stools",
+                "23-badkamer-ensuite-bg": "En-suite bathroom with walk-in shower, toilet and basin",
+                "32-badkamer-verdieping": "Bathroom with walk-in shower and toilet",
+                "33-badkamer-verdieping": "Bathroom with vanity unit and walk-in shower",
+                "40-poolhouse": "The pool house with terrace, barbecue and wooden bench",
+                "41-poolhouse-binnen-1": "Pool house: kitchenette with hob and sink",
+                "42-poolhouse-binnen-2": "Pool house: kitchenette, with the bathroom behind",
+                "43-poolhouse-bbq": "Barbecue by the pool house"
+            }
         },
         "area": {
             "info-card": {

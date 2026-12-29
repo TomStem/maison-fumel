@@ -13,7 +13,16 @@
     },
     "common": {
         "check-availability": "Voir les disponibilités",
-        "all-photos": "Toutes les photos"
+        "all-photos": "Toutes les photos",
+        "lightbox": {
+            "close": "Fermer",
+            "previous": "Photo précédente",
+            "next": "Photo suivante",
+            "zoom": "Zoomer ou dézoomer",
+            "error": "Impossible de charger cette photo",
+            "go-to-photo": "Aller à la photo {number}",
+            "categories": "Catégories"
+        }
     },
     "page": {
         "home": {
@@ -216,7 +225,44 @@
                 "poolhouse": "Pool house",
                 "area": "Environs"
             },
-            "no-images": "Aucune image pour cette catégorie"
+            "no-images": "Aucune image pour cette catégorie",
+            "captions": {
+                "1-zwembad-en-achterkant-huis": "Piscine avec bains de soleil et parasols, la maison à l'arrière-plan",
+                "2-voorzijde-vanaf-pad": "Le chemin de gravier vers l'avant de la maison",
+                "3-voorzijde-vanaf-pad-halverwege": "La façade avant de la maison avec ses volets bleus",
+                "5-zwembad-met-achterkant-huis": "Piscine et pelouse, la maison à l'arrière-plan",
+                "6-zwembad-met-achterkant-huis": "La piscine avec bains de soleil et parasols",
+                "7-achterzijde-met-terrassen": "L'arrière de la maison avec terrasse et volets bleus",
+                "8-achterzijde-pad-zwembad": "Chemin de gravier le long de la maison, la piscine à l'arrière-plan",
+                "9-terras-zicht-op-zwembad": "Terrasse sous un parasol avec fauteuils en rotin et vue sur la piscine",
+                "10-terras-met-meubilair": "Terrasse avec salon de jardin et parasol",
+                "11-zwembad-vanaf-huis-gezien": "La piscine avec bains de soleil et parasols, vue depuis la maison",
+                "34-1-achtertuin": "Le grand jardin à l'arrière avec pelouse et arbres",
+                "36-laadunit-ev": "Borne de recharge pour voitures électriques",
+                "12-keuken": "Cuisine avec placards bleus et table en bois avec tabourets de bar",
+                "13-keuken": "Cuisine avec placards bleus et réfrigérateur de style rétro",
+                "14-keuken": "Table de travail en bois et réfrigérateur de style rétro dans la cuisine",
+                "15-entree-eetkamer": "Salle à manger avec table en bois et coin salon, près de l'entrée",
+                "16-woonkamer-boven": "Coin salon avec canapé blanc, table basse et chaises en fer forgé",
+                "17-woonkamer-boven-eetkamer": "Séjour avec vue sur la salle à manger",
+                "18-woonkamer-beneden": "Salon avec fauteuils cannés et portes donnant sur l'extérieur",
+                "19-woonkamer-beneden-stoelen": "Fauteuils cannés près du mur en pierre naturelle",
+                "20-slaapkamer-bg": "Chambre avec lit double et parquet",
+                "21-slaapkamer-bg": "Chambre avec lit double et armoire",
+                "24-slaapkamer-1-verdieping-voorzijde": "Chambre avec lit double et fauteuil en rotin",
+                "25-slaapkamer-1-verdieping-voorzijde": "Chambre avec lit double et armoire blanche",
+                "27-slaapkamer-2-verdieping-voorzijde-oud": "Chambre avec lit en bois et coiffeuse",
+                "28-slaapkamer-3-achterzijde": "Chambre avec lit double blanc et commode",
+                "29-slaapkamer-3-achterzijde": "Chambre avec coussins et tableaux encadrés au mur",
+                "31-slaapkamer-3-achterzijde": "Chambre avec fenêtre, commode et tabourets en bois",
+                "23-badkamer-ensuite-bg": "Salle de bains privative avec douche à l'italienne, WC et vasque",
+                "32-badkamer-verdieping": "Salle de bains avec douche à l'italienne et WC",
+                "33-badkamer-verdieping": "Salle de bains avec meuble vasque et douche à l'italienne",
+                "40-poolhouse": "Le pool house avec terrasse, barbecue et banc en bois",
+                "41-poolhouse-binnen-1": "Pool house : coin cuisine avec plaque de cuisson et évier",
+                "42-poolhouse-binnen-2": "Pool house : coin cuisine, la salle de bains au fond",
+                "43-poolhouse-bbq": "Barbecue près du pool house"
+            }
         },
         "area": {
             "info-card": {

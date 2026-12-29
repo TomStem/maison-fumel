@@ -155,12 +155,10 @@ const lists = [
 }));
 
 const images = [
-  { itemImageSrc: '/images/huis/12-keuken.webp' },
-  { itemImageSrc: '/images/huis/24-slaapkamer-1-verdieping-voorzijde.webp' },
-  { itemImageSrc: '/images/huis/23-badkamer-ensuite-bg.webp' },
-  {
-    itemImageSrc: '/images/huis/27-slaapkamer-2-verdieping-voorzijde-oud.webp',
-  },
+  '/images/huis/12-keuken.webp',
+  '/images/huis/24-slaapkamer-1-verdieping-voorzijde.webp',
+  '/images/huis/23-badkamer-ensuite-bg.webp',
+  '/images/huis/27-slaapkamer-2-verdieping-voorzijde-oud.webp',
 ];
 </script>
 

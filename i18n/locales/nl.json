@@ -13,7 +13,16 @@
     },
     "common": {
         "check-availability": "Bekijk beschikbaarheid",
-        "all-photos": "Alle foto's"
+        "all-photos": "Alle foto's",
+        "lightbox": {
+            "close": "Sluiten",
+            "previous": "Vorige foto",
+            "next": "Volgende foto",
+            "zoom": "In- of uitzoomen",
+            "error": "Deze foto kan niet worden geladen",
+            "go-to-photo": "Ga naar foto {number}",
+            "categories": "Categorieën"
+        }
     },
     "page": {
         "home": {
@@ -216,7 +225,44 @@
                 "poolhouse": "Poolhouse",
                 "area": "Omgeving"
             },
-            "no-images": "Geen afbeeldingen voor deze categorie"
+            "no-images": "Geen afbeeldingen voor deze categorie",
+            "captions": {
+                "1-zwembad-en-achterkant-huis": "Zwembad met ligbedden en parasols, het huis op de achtergrond",
+                "2-voorzijde-vanaf-pad": "Het grindpad naar de voorzijde van het huis",
+                "3-voorzijde-vanaf-pad-halverwege": "De voorzijde van het huis met blauwe luiken",
+                "5-zwembad-met-achterkant-huis": "Zwembad en gazon, het huis op de achtergrond",
+                "6-zwembad-met-achterkant-huis": "Het zwembad met ligbedden en parasols",
+                "7-achterzijde-met-terrassen": "De achterzijde van het huis met terras en blauwe luiken",
+                "8-achterzijde-pad-zwembad": "Grindpad langs het huis, het zwembad op de achtergrond",
+                "9-terras-zicht-op-zwembad": "Terras onder een parasol met rieten stoelen en zicht op het zwembad",
+                "10-terras-met-meubilair": "Terras met loungemeubilair en parasol",
+                "11-zwembad-vanaf-huis-gezien": "Het zwembad met ligbedden en parasols, gezien vanaf het huis",
+                "34-1-achtertuin": "De ruime achtertuin met gazon en bomen",
+                "36-laadunit-ev": "Laadpunt voor elektrische auto's",
+                "12-keuken": "Keuken met blauwe kasten en een houten tafel met barkrukken",
+                "13-keuken": "Keuken met blauwe kasten en een koelkast in retrostijl",
+                "14-keuken": "Houten werktafel en koelkast in retrostijl in de keuken",
+                "15-entree-eetkamer": "Eetkamer met houten tafel en zithoek, bij de entree",
+                "16-woonkamer-boven": "Zithoek met witte bank, salontafel en smeedijzeren stoelen",
+                "17-woonkamer-boven-eetkamer": "Woonkamer met zicht op de eetkamer",
+                "18-woonkamer-beneden": "Zitkamer met rieten fauteuils en deuren naar buiten",
+                "19-woonkamer-beneden-stoelen": "Rieten fauteuils bij de natuurstenen muur",
+                "20-slaapkamer-bg": "Slaapkamer met tweepersoonsbed en houten vloer",
+                "21-slaapkamer-bg": "Slaapkamer met tweepersoonsbed en kledingkast",
+                "24-slaapkamer-1-verdieping-voorzijde": "Slaapkamer met tweepersoonsbed en rieten stoel",
+                "25-slaapkamer-1-verdieping-voorzijde": "Slaapkamer met tweepersoonsbed en witte kledingkast",
+                "27-slaapkamer-2-verdieping-voorzijde-oud": "Slaapkamer met houten bed en kaptafel",
+                "28-slaapkamer-3-achterzijde": "Slaapkamer met wit tweepersoonsbed en ladekast",
+                "29-slaapkamer-3-achterzijde": "Slaapkamer met kussens en ingelijste kunstwerken aan de muur",
+                "31-slaapkamer-3-achterzijde": "Slaapkamer met raam, ladekast en houten krukjes",
+                "23-badkamer-ensuite-bg": "En-suite badkamer met inloopdouche, toilet en wastafel",
+                "32-badkamer-verdieping": "Badkamer met inloopdouche en toilet",
+                "33-badkamer-verdieping": "Badkamer met wastafelmeubel en inloopdouche",
+                "40-poolhouse": "Het poolhouse met terras, barbecue en houten bank",
+                "41-poolhouse-binnen-1": "Poolhouse: keukenhoek met kookplaat en spoelbak",
+                "42-poolhouse-binnen-2": "Poolhouse: keukenhoek, met de badkamer erachter",
+                "43-poolhouse-bbq": "Barbecue bij het poolhouse"
+            }
         },
         "area": {
             "info-card": {

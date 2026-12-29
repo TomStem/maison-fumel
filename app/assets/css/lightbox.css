@@ -1,0 +1,161 @@
+.pswp {
+  --pswp-bg: #14243d;
+  --pswp-placeholder-bg: #1d3254;
+  --pswp-icon-color: #fff;
+  --pswp-icon-color-secondary: #14243d;
+  --lightbox-caption-height: 64px;
+  --lightbox-strip-height: 84px;
+}
+
+.lightbox-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  height: var(--lightbox-caption-height);
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+}
+
+.lightbox-strip {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .pswp {
+    --lightbox-caption-height: 44px;
+  }
+
+  .lightbox-caption {
+    bottom: var(--lightbox-strip-height);
+    font-size: 15px;
+  }
+
+  .lightbox-strip {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    height: var(--lightbox-strip-height);
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    pointer-events: none;
+  }
+
+  .lightbox-strip__list {
+    display: flex;
+    max-width: 100%;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 6px;
+    pointer-events: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+  }
+
+  .lightbox-strip__list button {
+    flex: none;
+    width: 80px;
+    height: 54px;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    opacity: 0.55;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    transition: opacity 0.2s;
+  }
+
+  .lightbox-strip__list button:hover {
+    opacity: 0.85;
+  }
+
+  .lightbox-strip__list button[aria-current='true'] {
+    opacity: 1;
+    outline-color: #fdf6df;
+  }
+
+  .lightbox-strip__list img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Category buttons (photos page): one scrollable row under the top bar, inside it on desktop */
+.lightbox-categories {
+  position: absolute;
+  top: 60px;
+  right: 0;
+  left: 0;
+  display: flex;
+  height: 40px;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+.lightbox-categories::-webkit-scrollbar {
+  display: none;
+}
+
+.lightbox-categories__list {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.lightbox-categories button {
+  flex: none;
+  padding: 6px 12px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 9999px;
+}
+
+.lightbox-categories button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.lightbox-categories button[aria-pressed='true'] {
+  color: #14243d;
+  background: #fdf6df;
+  border-color: #fdf6df;
+}
+
+.lightbox-categories button:focus-visible {
+  outline: 2px solid #fdf6df;
+  outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+  .lightbox-categories {
+    top: 12px;
+    right: 150px;
+    left: 150px;
+    height: 36px;
+  }
+}

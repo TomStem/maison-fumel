@@ -14,11 +14,14 @@ defineProps<Props>();
 
 <!-- Zooms when the surrounding `group` element is hovered or focused -->
 <template>
-  <span class="relative isolate block h-full w-full overflow-hidden rounded-card">
+  <span
+    class="relative isolate block h-full w-full overflow-hidden rounded-card"
+    data-lightbox-area
+  >
     <img
       :src="src"
       loading="lazy"
-      alt="''"
+      alt=""
       class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 group-focus-visible:scale-110"
     >
 

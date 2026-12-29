@@ -1,64 +1,47 @@
 <script setup lang="ts">
-import Galleria from 'primevue/galleria';
-import type { Image } from '~/composables/useGallery';
-
 defineOptions({
   name: 'SectionGallery',
 });
 
-const { isVisible, activeIndex, galleryImages, openGallery } = useGallery();
-
 interface Props {
-  images: Image[];
+  images: string[];
   headerTextKey: string;
   visibleImages?: number;
   showViewAll?: boolean;
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   visibleImages: 4,
   showViewAll: false,
 });
+
+const { toPhoto, open } = usePhotoLightbox();
+const grid = ref<HTMLElement | null>(null);
+const photos = computed(() => props.images.slice(0, props.visibleImages).map((src) => toPhoto(src)));
 </script>
 
 <template>
-  <Galleria
-    v-model:visible="isVisible"
-    v-model:active-index="activeIndex"
-    :value="galleryImages ? galleryImages : images"
-    :num-visible="4"
-    :circular="true"
-    :full-screen="true"
-    :show-item-navigators="true"
-    :show-thumbnails="false"
-  >
-    <template #item="slotProps">
-      <img
-        :src="slotProps.item.itemImageSrc"
-        alt="''"
-        class="max-w-[1250px] max-h-[90vh] object-contain rounded-xl shadow-xl"
-      >
-    </template>
-  </Galleria>
-
   <ContentBlock>
     <SectionTitle>{{ $t(headerTextKey) }}</SectionTitle>
 
     <div
+      ref="grid"
       class="mt-[18px] grid grid-cols-2 grid-rows-[200px_120px_120px] gap-2.5 tablet-pt:grid-cols-[2fr_1fr_1fr] tablet-pt:grid-rows-[190px_190px]"
     >
       <button
-        v-for="(img, index) in images.slice(0, visibleImages)"
-        :key="index"
+        v-for="(photo, index) in photos"
+        :key="photo.src"
         type="button"
+        data-lightbox-thumb
         class="group min-h-0 min-w-0 cursor-pointer rounded-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         :class="[
           index === 0 ? 'col-span-2 tablet-pt:col-span-1 tablet-pt:row-span-2' : '',
           index === 3 ? 'col-span-2' : '',
         ]"
-        @click="openGallery(images, index)"
+        @click="grid && open(photos, index, grid)"
       >
-        <ZoomImage :src="img.itemImageSrc" />
+        <ZoomImage :src="photo.thumb" />
+        <span class="sr-only">{{ photo.caption }}</span>
       </button>
     </div>
 
