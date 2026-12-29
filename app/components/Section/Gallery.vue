@@ -12,10 +12,12 @@ interface Props {
   images: Image[];
   headerTextKey: string;
   visibleImages?: number;
+  showViewAll?: boolean;
 }
 
 withDefaults(defineProps<Props>(), {
   visibleImages: 4,
+  showViewAll: false,
 });
 </script>
 
@@ -39,66 +41,31 @@ withDefaults(defineProps<Props>(), {
     </template>
   </Galleria>
 
-  <div>
-    <div class="flex justify-between items-end mb-8">
-      <h3
-        class="text-3xl font-serif font-bold border-l-4 border-[#93a9c6] pl-4"
-      >
-        {{ $t(headerTextKey) }}
-      </h3>
+  <ContentBlock>
+    <SectionTitle>{{ $t(headerTextKey) }}</SectionTitle>
 
-      <NuxtLink
-        to="/photos"
-        class="hidden desktop:flex text-[#93a9c6] font-medium underline cursor-pointer"
-      >
-        {{ $t('page.home.photos.view-all') }}
-      </NuxtLink>
-    </div>
-
-    <div class="grid gap-4 grid-cols-2 desktop:grid-cols-4">
-      <div
+    <div
+      class="mt-[18px] grid grid-cols-2 grid-rows-[200px_120px_120px] gap-2.5 tablet-pt:grid-cols-[2fr_1fr_1fr] tablet-pt:grid-rows-[190px_190px]"
+    >
+      <button
         v-for="(img, index) in images.slice(0, visibleImages)"
         :key="index"
-        class="group relative overflow-hidden rounded-2xl aspect-square cursor-pointer bg-gray-100"
+        type="button"
+        class="group min-h-0 min-w-0 cursor-pointer rounded-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        :class="[
+          index === 0 ? 'col-span-2 tablet-pt:col-span-1 tablet-pt:row-span-2' : '',
+          index === 3 ? 'col-span-2' : '',
+        ]"
         @click="openGallery(images, index)"
       >
-        <img
-          :src="img.itemImageSrc"
-          loading="lazy"
-          alt="''"
-          class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-        >
-
-        <div
-          class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
-        >
-          <span
-            class="text-white scale-90 group-hover:scale-100 transition-transform"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="h-8 w-8"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
-            </svg>
-          </span>
-        </div>
-      </div>
+        <ZoomImage :src="img.itemImageSrc" />
+      </button>
     </div>
 
-    <NuxtLink
-      to="/photos"
-      class="flex desktop:hidden mt-4 justify-end text-[#93a9c6] font-medium underline cursor-pointer"
-    >
-      {{ $t('page.home.photos.view-all') }}
-    </NuxtLink>
-  </div>
+    <p v-if="showViewAll" class="mb-2 mt-5 text-center">
+      <AppButton to="/photos" variant="white">
+        {{ $t('page.home.photos.view-all') }}
+      </AppButton>
+    </p>
+  </ContentBlock>
 </template>

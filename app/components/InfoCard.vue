@@ -4,55 +4,37 @@ defineOptions({
 });
 
 interface Props {
-  backgroundColorClass?: string;
-  imageSourceUrl?: string;
-  imageAltTextKey?: string;
-  imagePosition?: 'right' | 'left';
+  images: { src: string; alt?: string }[];
+  imagePosition?: 'left' | 'right';
+  /** Slightly wider text column, as used by the welcome card. */
+  weighted?: boolean;
+  first?: boolean;
 }
 
 withDefaults(defineProps<Props>(), {
-  backgroundColorClass: 'bg-villa-beige-300',
-  imageSourceUrl: '',
-  imageAltTextKey: '',
   imagePosition: 'right',
+  weighted: false,
+  first: false,
 });
 </script>
 
 <template>
-  <div
-    class="grid shadow-xl rounded-3xl overflow-hidden"
-    :class="[
-      backgroundColorClass,
-      imageSourceUrl
-        ? 'mobile-ls:grid-cols-2 desktop:grid-cols-2'
-        : 'grid-cols-1',
-    ]"
-  >
+  <ContentBlock card :first="first">
     <div
-      :class="[
-        { imageSourceUrl: 'h-auto desktop:h-[400px]' },
-        imagePosition === 'right'
-          ? 'desktop:order-last'
-          : 'desktop:order-first',
-      ]"
+      class="grid items-center gap-7 tablet-pt:grid-cols-2"
+      :class="weighted ? 'tablet-pt:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)] tablet-pt:gap-9' : ''"
     >
-      <img
-        v-if="imageSourceUrl"
-        :src="imageSourceUrl"
-        :alt="imageAltTextKey"
-        class="w-full h-full object-cover"
-      >
-    </div>
+      <PhotoCollage v-if="imagePosition === 'left'" :images="images" />
 
-    <div class="flex flex-col justify-center p-8 desktop:p-12">
-      <h2
-        v-if="$slots.header"
-        class="text-3xl font-serif font-bold mb-6 text-slate-900 text-balance border-l-4 border-villa-beige-400 pl-4"
-      >
-        <slot name="header" />
-      </h2>
+      <div class="min-w-0 [&_p]:my-2">
+        <SectionTitle v-if="$slots.header">
+          <slot name="header" />
+        </SectionTitle>
 
-      <slot />
+        <slot />
+      </div>
+
+      <PhotoCollage v-if="imagePosition === 'right'" :images="images" />
     </div>
-  </div>
+  </ContentBlock>
 </template>

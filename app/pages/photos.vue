@@ -8,8 +8,6 @@ defineOptions({
 const { isVisible, activeIndex, galleryImages, openGallery } = useGallery();
 
 const selectedCategory = ref('outside-pool');
-const isCategoryOpen = ref(false);
-const isDesktop = ref(true);
 
 const categories = [
   { id: 'outside-pool', name: 'page.photos.categories.outside-pool' },
@@ -279,18 +277,11 @@ function selectCategory(catId: string) {
   selectedCategory.value = catId;
 }
 
-function checkScreenSize() {
-  isDesktop.value = window.innerWidth >= 768;
-}
-
 watch(selectedCategory, () => {
   activeIndex.value = 0;
 });
 
 onMounted(() => {
-  checkScreenSize();
-  window.addEventListener('resize', checkScreenSize);
-
   const handleOutsideClick = (event: MouseEvent) => {
     if (!isVisible.value) return;
 
@@ -309,162 +300,91 @@ onMounted(() => {
   document.addEventListener('click', handleOutsideClick);
 
   onUnmounted(() => {
-    window.removeEventListener('resize', checkScreenSize);
     document.removeEventListener('click', handleOutsideClick);
   });
-});
-
-onUnmounted(() => {
-  window.removeEventListener('resize', checkScreenSize);
 });
 </script>
 
 <template>
-  <div class="pt-28 max-w-7xl mx-auto px-4 py-16 space-y-10">
-    <h2
-      class="text-2xl md:text-5xl font-serif font-bold mb-4 border-l-4 border-[#93a9c6] pl-4"
-    >
-      {{ $t('navigation.photos') }}
-    </h2>
+  <div>
+    <PageHeader :title="$t('navigation.photos')" />
 
-    <div class="flex flex-col md:flex-row gap-6">
-      <div class="w-full md:w-64 shrink-0">
-        <div
-          class="bg-white shadow-xl md:shadow-xl rounded-3xl p-4 md:p-6 h-fit sticky top-32"
-        >
-          <div
-            class="flex items-center justify-between cursor-pointer md:cursor-default"
-            @click="isCategoryOpen = !isCategoryOpen"
+    <PageContainer>
+      <ContentBlock first>
+        <div class="mb-[18px] flex flex-wrap justify-center gap-2">
+          <button
+            v-for="cat in categories"
+            :key="cat.id"
+            type="button"
+            class="rounded-full border px-[11px] py-[5px] text-xs font-semibold"
+            :class="
+              selectedCategory === cat.id
+                ? 'border-ink bg-ink text-white'
+                : 'border-shutter bg-white text-ink hover:bg-shutter/20'
+            "
+            :aria-pressed="selectedCategory === cat.id"
+            @click="selectCategory(cat.id)"
           >
-            <h2 class="font-semibold md:mb-4">
-              {{ $t('page.photos.categories.header') }}
-            </h2>
-            <span
-              class="md:hidden transition-transform duration-300"
-              :class="{ 'rotate-180': isCategoryOpen }"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
-            </span>
-          </div>
-
-          <Transition
-            enter-active-class="transition-[max-height] duration-300 ease-in-out"
-            enter-from-class="max-h-0 overflow-hidden"
-            enter-to-class="max-h-96 overflow-hidden"
-            leave-active-class="transition-[max-height] duration-300 ease-in-out"
-            leave-from-class="max-h-96 overflow-hidden"
-            leave-to-class="max-h-0 overflow-hidden"
-          >
-            <ul
-              v-show="isCategoryOpen || isDesktop"
-              class="mt-4 md:mt-0 flex flex-col gap-1"
-            >
-              <li
-                v-for="cat in categories"
-                :key="cat.id"
-                class="cursor-pointer p-3 md:p-2 rounded-xl transition-all"
-                :class="[
-                  selectedCategory === cat.id
-                    ? 'bg-[#93a9c6] text-white font-semibold'
-                    : 'hover:bg-gray-100 text-gray-700',
-                ]"
-                @click="selectCategory(cat.id)"
-              >
-                {{ $t(cat.name) }}
-              </li>
-            </ul>
-          </Transition>
+            {{ $t(cat.name) }}
+          </button>
         </div>
-      </div>
 
-      <div class="flex-1 min-w-0">
         <div
           v-if="filteredImages.length === 0"
-          class="text-center py-20 text-gray-500"
+          class="py-20 text-center text-muted"
         >
           {{ $t('page.photos.no-images') }}
         </div>
 
-        <div
-          v-else
-          class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
-        >
-          <div
+        <div v-else class="grid grid-cols-2 gap-2.5 tablet-pt:grid-cols-4">
+          <figure
             v-for="(img, index) in filteredImages"
-            :key="index"
-            class="group relative overflow-hidden rounded-2xl aspect-square cursor-pointer bg-gray-100"
-            @click="openGallery(filteredImages, index)"
+            :key="img.full"
+            class="relative m-0 min-w-0"
+            :class="index === 0 ? 'col-span-2 row-span-2' : ''"
           >
-            <img
-              :src="img.thumb"
-              loading="lazy"
-              alt="''"
-              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            <button
+              type="button"
+              class="group block h-full w-full cursor-pointer rounded-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              @click="openGallery(filteredImages, index)"
             >
+              <ZoomImage :src="img.thumb" class="aspect-[4/3]" />
+            </button>
 
-            <div
-              class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+            <figcaption
+              v-if="img.caption"
+              class="pointer-events-none absolute bottom-2 left-2 rounded-full bg-butter px-2.5 py-[3px] text-[11px] font-semibold text-ink"
             >
-              <span
-                class="text-white scale-90 group-hover:scale-100 transition-transform"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-8 w-8"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                  />
-                </svg>
-              </span>
-            </div>
-          </div>
+              {{ img.caption }}
+            </figcaption>
+          </figure>
         </div>
-      </div>
+      </ContentBlock>
+    </PageContainer>
 
-      <Galleria
-        v-model:visible="isVisible"
-        v-model:active-index="activeIndex"
-        :value="galleryImages.length ? galleryImages : filteredImages"
-        :circular="true"
-        :full-screen="true"
-        :show-item-navigators="true"
-        :show-thumbnails="false"
-      >
-        <template #item="slotProps">
-          <img
-            :src="slotProps.item.full"
-            alt="''"
-            class="md:max-w-[1250px] md:max-h-[90vh] object-contain shadow-xl"
-          >
-        </template>
+    <Galleria
+      v-model:visible="isVisible"
+      v-model:active-index="activeIndex"
+      :value="galleryImages.length ? galleryImages : filteredImages"
+      :circular="true"
+      :full-screen="true"
+      :show-item-navigators="true"
+      :show-thumbnails="false"
+    >
+      <template #item="slotProps">
+        <img
+          :src="slotProps.item.full"
+          alt="''"
+          class="md:max-w-[1250px] md:max-h-[90vh] object-contain shadow-xl"
+        >
+      </template>
 
-        <template #caption="slotProps">
-          <div v-if="slotProps.item.caption" class="custom-caption">
-            {{ slotProps.item.caption }}
-          </div>
-        </template>
-      </Galleria>
-    </div>
+      <template #caption="slotProps">
+        <div v-if="slotProps.item.caption" class="custom-caption">
+          {{ slotProps.item.caption }}
+        </div>
+      </template>
+    </Galleria>
   </div>
 </template>
 

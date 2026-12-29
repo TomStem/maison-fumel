@@ -33,7 +33,7 @@ export default defineNuxtConfig({
     },
     locales: [
       { code: 'nl', name: 'Nederlands', file: 'nl.json' },
-      { code: 'fr', name: 'Frans', file: 'fr.json' },
+      { code: 'fr', name: 'Français', file: 'fr.json' },
       { code: 'en-gb', name: 'English', file: 'gb.json' }
 
     ]
@@ -42,6 +42,8 @@ export default defineNuxtConfig({
   googleFonts: {
     families: {
       Montserrat: [400, 500, 600, 700],
+      Fraunces: [400, 500, 600, 700],
+      "Bebas Neue": [400],
       "Patrick Hand": [400],
     },
     display: "swap",

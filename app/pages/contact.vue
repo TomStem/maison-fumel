@@ -1,37 +1,103 @@
-<script></script>    
+<script setup lang="ts">
+import { House, Phone, Mail, FileText, MapPin } from '@lucide/vue';
+
+defineOptions({
+  name: 'ContactPage',
+});
+
+const { t } = useI18n();
+
+const email = 'info@sudarrange.com';
+
+// Message lines: agency, phone, e-mail, contact form label.
+const lines = computed(() =>
+  t('page.contact.info-card.booking.content', {
+    newline: '\n',
+    mailto: email,
+    form: '',
+  })
+    .split('\n')
+    .map((line) => line.trim()),
+);
+
+const rows = computed(() => [
+  { icon: House, text: lines.value[0] },
+  { icon: Phone, text: lines.value[1] },
+  { icon: Mail, text: lines.value[2], href: `mailto:${email}` },
+]);
+
+const formUrl =
+  'https://sudarrange.com/property/fumel-47500-gite-le-petit-wren-maison-de-vacances-holiday-house/#request_form';
+</script>
 
 <template>
-  <div class="px-6 md:pt-28 max-w-7xl mx-auto py-16 space-y-10">
-    <h1 class="text-2xl md:text-5xl font-bold mb-4 border-l-4 border-[#93a9c6] pl-4">
-      {{ $t('navigation.contact') }}
-    </h1>
+  <div>
+    <PageHeader :title="$t('navigation.contact')" />
 
-    <div class="grid grid-cols-1 md:grid-cols-2 bg-villa-beige-300 shadow-xl rounded-3xl overflow-hidden mb-8">
-      <div class="h-[400px] md:h-auto p-8">
-        <img src="/images/SudArrangeLogo.webp" class="w-full h-full object-cover" >
-      </div>
+    <PageContainer>
+      <ContentBlock card first>
+        <div class="grid grid-cols-1 gap-5 tablet-pt:grid-cols-2">
+          <div
+            class="flex min-w-0 flex-col rounded-card border border-stone bg-butter p-[22px]"
+          >
+            <h2 class="font-serif text-[26px] font-semibold leading-[1.15] text-ink">
+              {{ $t('page.contact.info-card.booking.header') }}
+            </h2>
 
-      <div class="p-8 md:p-12 flex flex-col justify-start">
-        <h2 class="text-3xl font-serif font-bold mb-6 text-slate-900 border-l-4 border-villa-beige-400 pl-4">
-          {{ $t('page.contact.info-card.booking.header') }}
-        </h2>
+            <div class="mb-[18px] mt-3.5">
+              <p
+                v-for="row in rows"
+                :key="row.text"
+                class="m-0 flex items-center gap-3 border-b border-butter-line py-3"
+              >
+                <span
+                  class="inline-grid h-[38px] w-[38px] flex-none place-items-center rounded-full bg-ice text-ink"
+                >
+                  <component :is="row.icon" class="h-5 w-5" aria-hidden="true" />
+                </span>
+                <a v-if="row.href" :href="row.href" class="min-w-0 font-semibold text-ink underline">
+                  {{ row.text }}
+                </a>
+                <span v-else class="min-w-0">{{ row.text }}</span>
+              </p>
+            </div>
 
-        <i18n-t keypath="page.contact.info-card.booking.content" tag="p">
-          <template #newline>
-            <br>
-          </template>
+            <div
+              class="mt-auto flex flex-col items-center gap-3 rounded-card bg-white p-3.5 text-center font-semibold text-ink tablet-pt:flex-row tablet-pt:py-3 tablet-pt:pl-[18px] tablet-pt:pr-3 tablet-pt:text-left"
+            >
+              <FileText class="h-5 w-5 flex-none" aria-hidden="true" />
+              <span class="min-w-0 flex-1 self-stretch tablet-pt:self-auto">{{ lines[3] }}</span>
+              <AppButton :href="formUrl" variant="solid">
+                {{ $t('page.contact.info-card.booking.form') }} →
+              </AppButton>
+            </div>
+          </div>
 
-          <template #mailto>
-            <a href="mailto:info@sudarrange.com" class="text-[#93a9c6] font-medium underline cursor-pointer">info@sudarrange.com</a>
-          </template>
+          <div class="flex min-w-0 flex-col rounded-card border border-stone bg-white p-2.5">
+            <div class="relative h-[220px] tablet-pt:aspect-[10/7] tablet-pt:h-auto tablet-pt:flex-1">
+              <img
+                src="/images/huis/2-voorzijde-vanaf-pad.webp"
+                alt=""
+                class="absolute inset-0 h-full w-full rounded-lg object-cover"
+              >
+            </div>
 
-          <template #form>
-            <a href="https://sudarrange.com/property/fumel-47500-gite-le-petit-wren-maison-de-vacances-holiday-house/#request_form" class="text-[#93a9c6] font-medium underline cursor-pointer" target="_blank">
-              {{  $t('page.contact.info-card.booking.form')  }}
-            </a>
-          </template>
-        </i18n-t>
-      </div>
-    </div>
-  </div>  
+            <p class="mx-2 mb-0.5 mt-2.5 flex items-center gap-3">
+              <span
+                class="inline-grid h-[38px] w-[38px] flex-none place-items-center rounded-full bg-ice text-ink"
+              >
+                <MapPin class="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span>
+                <b>47500 Fumel</b><br>
+                Department Lot-et-Garonne<br>
+                Regio Nouvelle Aquitaine<br>
+                Zuidwest-Frankrijk
+              </span>
+            </p>
+          </div>
+        </div>
+      </ContentBlock>
+    </PageContainer>
+  </div>
 </template>

@@ -25,20 +25,23 @@ content: [
         'desktop-lg': '1536px',
       },
       colors: {
-        'villa-blue': '#93a9c6',
-        'villa-darkblue': '#2c5282',
-        'villa-beige': {
-          50:  '#fffcf2', // almost white warm tint
-          100: '#fef8e6', // very light cream
-          200: '#fdf2d2', // light beige
-          300: '#fdf6df', // base color (your current one)
-          400: '#f3e6bf', // slightly richer
-          500: '#e6d3a3', // mid beige
-          600: '#cbb57f', // muted warm brown
-          700: '#a88f5e', // deeper tone
-          800: '#7f6b43', // dark earthy beige
-          900: '#5a4a2e', // near-brown
-        }
+        butter: '#fdf6df',
+        'butter-line': '#e6d3a3',
+        shutter: '#93a9c6',
+        ink: '#2f4766',
+        'ink-soft': '#4a6487',
+        'nav-text': '#14243d',
+        copy: '#263246',
+        muted: '#5d6878',
+        stone: '#e8dfc9',
+        hairline: '#e6e2d6',
+        ice: '#e9eef6',
+        'icon-blue': '#6f8bb0',
+        emblem: '#0b357f',
+        available: '#dfeeda',
+        option: '#f7e6ae',
+        'option-line': '#b5922f',
+        booked: '#eeb3a3',
       },
       animation: {
         'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
@@ -49,8 +52,22 @@ content: [
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
       },
+      fontSize: {
+        xs: ['0.75rem', '1.5'],
+        sm: ['0.875rem', '1.5'],
+      },
+      boxShadow: {
+        card: '0 8px 22px rgba(47,71,102,.12)',
+        photo: '0 10px 24px rgba(47,71,102,.2)',
+        emblem: '0 6px 14px rgba(47,71,102,.16)',
+      },
+      borderRadius: {
+        card: '14px',
+      },
       fontFamily: {
         sans: ["Montserrat", "sans-serif"],
+        serif: ["Fraunces", "serif"],
+        display: ["Bebas Neue", "Montserrat", "sans-serif"],
         handwriting: ["Patrick Hand", "cursive"],
       },
     },

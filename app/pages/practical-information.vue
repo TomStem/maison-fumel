@@ -1,507 +1,237 @@
 <script setup lang="ts">
-  import { 
+import {
   Car,
   Plane,
   Waves,
-  Flame,
+  House,
   Leaf,
-  Check,
-  House
+  Flame,
+  Moon,
+  PawPrint,
+  CigaretteOff,
+  PartyPopper,
+  Users,
+  DoorOpen,
+  Recycle,
+  CircleParking,
 } from '@lucide/vue';
 
-  const { t } = useI18n();
+defineOptions({
+  name: 'PracticalInformationPage',
+});
+
+const p = 'page.practical-information.info-card';
+
+const anchors = [
+  { id: 'arrival', label: `${p}.arrival-departure.header` },
+  { id: 'travel', label: 'page.practical-information.anchors.travel' },
+  { id: 'pool', label: `${p}.swimming-pool.header` },
+  { id: 'environment', label: `${p}.environment-energy.header` },
+  { id: 'barbecue', label: `${p}.barbecue.header` },
+  { id: 'rules', label: 'page.practical-information.anchors.rules' },
+  { id: 'parking', label: `${p}.parking.header` },
+];
+
+const times = [
+  { time: '16:00', key: 'arrival' },
+  { time: '10:00', key: 'departure' },
+];
+
+const routes = ['paris', 'orleans', 'utrecht'];
+
+const airports = [
+  { key: 'bergerac', airlines: 'Transavia, Ryanair, BA, Jet2' },
+  { key: 'toulouse', airlines: 'KLM, Air France, EasyJet' },
+  { key: 'bordeaux', airlines: 'KLM, Air France, Lufthansa' },
+];
+
+const list = (card: string, items: string[]) =>
+  items.map((item) => `${p}.${card}.list.${item}`);
+
+const poolCards = [
+  {
+    id: 'swimming-pool',
+    icon: Waves,
+    items: list('swimming-pool', ['guarded', 'kids', 'glasses', 'salt-electrolysis-system']),
+  },
+  {
+    id: 'poolhouse',
+    icon: House,
+    items: list('poolhouse', ['douche-toilet', 'cutterly', 'sport-games']),
+  },
+  {
+    id: 'environment-energy',
+    icon: Leaf,
+    anchor: 'environment',
+    items: list('environment-energy', ['solar-panels', 'ev', 'drinking-water', 'waste-separation']),
+  },
+  {
+    id: 'barbecue',
+    icon: Flame,
+    anchor: 'barbecue',
+    intro: true,
+    items: list('barbecue', ['bbq', 'moved', 'check']),
+  },
+];
+
+const rules = [
+  { key: 'respect', icon: Moon },
+  { key: 'pets', icon: PawPrint },
+  { key: 'smoke-free', icon: CigaretteOff },
+  { key: 'party', icon: PartyPopper },
+  { key: 'groups', icon: Users },
+  { key: 'visitors', icon: DoorOpen },
+  { key: 'trash', icon: Recycle },
+  { key: 'fire', icon: Flame },
+  { key: 'max', icon: Users },
+];
+
+const parkingList = list('parking', ['places', 'charging', 'loading-cable']);
 </script>
 
 <template>
-<div>
-  <div class="relative h-[60vh] mobile-ls:h-[100vh] desktop:h-[85vh] flex items-start justify-end p-10 overflow-hidden">
-    <img src="/images/huis/3-voorzijde-vanaf-pad-halverwege.webp" class="absolute inset-0 w-full h-full object-cover scale-105" >
-
-    <div class="relative z-10 text-white text-center max-w-7xl pt-10 px-6">
-      <div class="relative z-10 text-white drop-shadow-lg text-shadow-lg/40">
-        <h1 class="text-4xl desktop:text-5xl font-bold mb-2">{{ $t('page.practical-information.hero.header') }}</h1>
-      </div>
-    </div>
-  </div>
-
-  <div class="max-w-7xl mx-auto px-6 -mt-20 relative z-20">
-  <div class="bg-villa-beige-300 rounded-3xl p-8 desktop:p-12 mb-32 shadow-xl flex flex-col desktop:flex-row gap-8 items-center">
-    <div class="desktop:w-1/3">
-      <h2 class="text-3xl font-serif font-bold mb-6 text-slate-900 border-l-4 border-villa-beige-400 pl-4">
-        {{ $t('page.practical-information.info-card.arrival-departure.header') }}
+  <div>
+    <PageHeader
+      :title="$t('page.practical-information.hero.header')"
+      :images="[
+        { src: '/images/huis/3-voorzijde-vanaf-pad-halverwege.webp' },
+        { src: '/images/huis/10-terras-met-meubilair.webp' },
+      ]"
+    >
+      <h2
+        id="arrival"
+        class="mb-2.5 scroll-mt-24 font-serif text-[19px] font-semibold leading-[1.15] text-ink"
+      >
+        {{ $t(`${p}.arrival-departure.header`) }}
       </h2>
-    </div>
-    <div class="desktop:w-2/3 grid grid-cols-1 desktop:grid-cols-2 gap-8">
-      <div>
-        <p class="font-bold mb-2">
-          {{ $t('page.practical-information.info-card.arrival-departure.arrival.header') }}
-        </p>
-        <p class="text-slate-900 leading-relaxed">
-          {{ $t('page.practical-information.info-card.arrival-departure.arrival.content') }}
-        </p>
-      </div>
-      <div>
-        <p class="font-bold mb-2">          
-          {{ $t('page.practical-information.info-card.arrival-departure.departure.header') }}
-        </p>
-        <p class="text-slate-900 leading-relaxed">
-          {{ $t('page.practical-information.info-card.arrival-departure.departure.content') }}
-        </p>
-      </div>
-    </div>
-  </div>
 
-  <div class="mb-8">
-    <h2 class="text-3xl font-serif font-bold mb-6 text-slate-900 border-l-4 border-[#93a9c6] pl-4">
-      {{ $t('page.practical-information.info-card.travel.header') }}
-    </h2>
+      <div class="mt-3 grid auto-rows-fr gap-3">
+        <div
+          v-for="item in times"
+          :key="item.key"
+          class="flex flex-col items-center gap-1.5 rounded-card bg-white px-[18px] py-3.5 text-center text-[13px] tablet-pt:flex-row tablet-pt:gap-4 tablet-pt:text-left"
+        >
+          <b
+            class="flex-none font-serif text-[32px] font-semibold text-ink tablet-pt:border-r-2 tablet-pt:border-dashed tablet-pt:border-shutter tablet-pt:pr-4"
+          >
+            {{ item.time }}
+          </b>
 
-    <p class="text-slate-900 leading-relaxed">
-      {{ $t('page.practical-information.info-card.travel.content') }}
-    </p>
-  </div>
-
-  <div class="mb-32 space-y-8">
-    <div class="lg:col-span-2 bg-white rounded-3xl p-8 desktop:p-12 shadow-xl">
-      <div class="flex items-center gap-5 mb-6">
-        <div class="p-4 rounded-2xl shadow-sm bg-villa-beige-100 border border-villa-beige-400">
-          <Car class="w-7 h-7 text-villa-beige-600" />
-        </div>
-        <div>
-          <h2 class="text-3xl font-serif font-bold text-slate-900">
-            {{ $t('page.practical-information.info-card.car.header') }}
-          </h2>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 tablet-pt:grid-cols-1 desktop:grid-cols-2 gap-8">
-        <div>
-          <p class="mb-6 text-slate-900 leading-relaxed">
-            {{ $t('page.practical-information.info-card.car.intro') }}
-          </p>
-
-          <ul class="space-y-3">
-            <li class="flex flex-col desktop:flex-row justify-between gap-2 desktop:gap-0 border-b border-slate-50 pb-2">
-              <span class="text-slate-900">{{ $t('page.practical-information.info-card.car.routes.paris.header') }}</span>
-
-              <div class="flex items-center gap-2 text-xs tablet-pt:text-base tablet-ls:text-base desktop:text-base">
-                <span class="font-bold text-slate-900">{{ $t('page.practical-information.info-card.car.routes.paris.distance') }}</span>
-                <span class="font-bold text-slate-900">{{ $t('page.practical-information.info-card.car.routes.paris.time') }}</span>
-                <p class="desktop:text-sm text-slate-500">{{ $t('page.practical-information.info-card.car.times.normal') }}</p>
-              </div>
-            </li>
-            <li class="flex flex-col desktop:flex-row justify-between gap-2 desktop:gap-0 border-b border-slate-50 pb-2">
-              <span class="text-slate-900">{{ $t('page.practical-information.info-card.car.routes.orleans.header') }}</span>
-
-              <div class="flex items-center gap-2 text-xs tablet-pt:text-base tablet-ls:text-base desktop:text-base">
-                <span class="font-bold text-slate-900">{{ $t('page.practical-information.info-card.car.routes.orleans.distance') }}</span>
-                <span class="font-bold text-slate-900">{{ $t('page.practical-information.info-card.car.routes.orleans.time') }}</span>
-                <p class="desktop:text-sm text-slate-500">{{ $t('page.practical-information.info-card.car.times.normal') }}</p>
-              </div>
-            </li>
-            <li class="flex flex-col desktop:flex-row justify-between gap-2 desktop:gap-0 border-b border-slate-50 pb-2">
-              <span class="text-slate-900">{{ $t('page.practical-information.info-card.car.routes.utrecht.header') }}</span>
-
-              <div class="flex items-center gap-2 text-xs tablet-pt:text-base tablet-ls:text-base desktop:text-base">
-                <span class="font-bold text-slate-900">{{ $t('page.practical-information.info-card.car.routes.utrecht.distance') }}</span>
-                <span class="font-bold text-slate-900">{{ $t('page.practical-information.info-card.car.routes.utrecht.time') }}</span>
-                <p class="desktop:text-sm text-slate-500">{{ $t('page.practical-information.info-card.car.times.normal') }}</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <p class="mb-6">
-            {{ $t('page.practical-information.info-card.car.extra.header') }}
-          </p>
-
-          <div class="text-slate-900 leading-relaxed bg-villa-beige-100 p-4 rounded-2xl italic">
-            {{ $t('page.practical-information.info-card.car.extra.content') }}
-          </div>
+          <div class="min-w-0">
+            <strong>{{ $t(`${p}.arrival-departure.${item.key}.header`) }}</strong>
+            <p class="!mb-0 !mt-1">
+              {{ $t(`${p}.arrival-departure.${item.key}.content`) }}
+            </p>
           </div>
         </div>
-    </div>
+      </div>
+    </PageHeader>
 
-    <div class="flex desktop:items-center desktop:justify-between flex-col desktop:flex-row bg-white rounded-3xl p-8 desktop:p-12 shadow-xl">
-      <div class="flex items-center gap-5 mb-6 desktop:mb-0">
-        <div class="p-4 rounded-2xl shadow-sm bg-blue-50 border border-blue-100">
-          <Plane class="w-7 h-7 text-blue-600" />
-        </div>
-        <div>
-          <h2 class="text-3xl font-serif font-bold text-slate-900">
-            {{ $t('page.practical-information.info-card.flying.header') }}
-          </h2>
-        </div>
+    <nav
+      class="border-b border-hairline"
+      :aria-label="$t('page.practical-information.hero.header')"
+    >
+      <div class="mx-auto flex max-w-[1120px] flex-wrap gap-2 px-4 pb-[14px] text-xs font-semibold text-ink">
+        <a
+          v-for="anchor in anchors"
+          :key="anchor.id"
+          :href="`#${anchor.id}`"
+          class="rounded-full border border-shutter px-3 py-[5px] hover:bg-shutter/20 focus-visible:bg-shutter/20"
+        >
+          {{ $t(anchor.label) }}
+        </a>
       </div>
+    </nav>
 
-      <div class="mb-3 desktop:mb-0">
-        <p class="font-bold text-slate-900">{{ $t('page.practical-information.info-card.flying.airports.bergerac') }}</p>
-        <p class="text-sm text-slate-500">Transavia, Ryanair, BA, Jet2</p>
-      </div>  
-      <div class="mb-3 desktop:mb-0">
-        <p class="font-bold text-slate-900">{{ $t('page.practical-information.info-card.flying.airports.toulouse') }}</p>
-        <p class="text-sm text-slate-500">KLM, Air France, EasyJet</p>
-      </div>
-      <div>
-        <p class="font-bold text-slate-900">{{ $t('page.practical-information.info-card.flying.airports.bordeaux') }}</p>
-        <p class="text-sm text-slate-500">KLM, Air France, Lufthansa</p>
-      </div>
-    </div>
+    <PageContainer>
+      <ContentBlock id="travel" class="scroll-mt-24">
+        <SectionTitle>{{ $t(`${p}.travel.header`) }}</SectionTitle>
+        <p class="my-2">{{ $t(`${p}.travel.content`) }}</p>
+
+        <ListCard class="mb-4" :title="$t(`${p}.car.header`)" :icon="Car">
+          <p class="my-2">{{ $t(`${p}.car.intro`) }}</p>
+
+          <div
+            v-for="route in routes"
+            :key="route"
+            class="grid grid-cols-2 items-center gap-2 border-b border-hairline py-[9px] text-[13px] tablet-pt:grid-cols-[minmax(0,1.4fr)_minmax(0,.8fr)_minmax(0,.8fr)_minmax(0,1fr)]"
+          >
+            <span>{{ $t(`${p}.car.routes.${route}.header`) }}</span>
+            <b>{{ $t(`${p}.car.routes.${route}.distance`) }}</b>
+            <b>{{ $t(`${p}.car.routes.${route}.time`) }}</b>
+            <small class="text-muted">{{ $t(`${p}.car.times.normal`) }}</small>
+          </div>
+
+          <p class="my-2 font-bold">{{ $t(`${p}.car.extra.header`) }}</p>
+          <p class="my-2 rounded-card border border-butter-line bg-butter p-3.5">
+            {{ $t(`${p}.car.extra.content`) }}
+          </p>
+        </ListCard>
+
+        <ListCard class="mb-4" :title="$t(`${p}.flying.header`)" :icon="Plane">
+          <div class="grid grid-cols-1 gap-3 tablet-pt:grid-cols-3">
+            <p
+              v-for="airport in airports"
+              :key="airport.key"
+              class="m-0 rounded-card bg-butter p-3 text-xs"
+            >
+              <b class="block font-serif text-[17px] font-semibold text-ink">
+                {{ $t(`${p}.flying.airports.${airport.key}`) }}
+              </b>
+              {{ airport.airlines }}
+            </p>
+          </div>
+        </ListCard>
+      </ContentBlock>
+
+      <ContentBlock id="pool" class="scroll-mt-24">
+        <SectionTitle>{{ $t(`${p}.pool.header`) }}</SectionTitle>
+        <p class="my-2">{{ $t(`${p}.pool.content`) }}</p>
+
+        <div class="mt-3.5 grid grid-cols-1 gap-4 tablet-pt:grid-cols-2">
+          <ListCard
+            v-for="card in poolCards"
+            :id="card.anchor"
+            :key="card.id"
+            class="scroll-mt-24"
+            :title="$t(`${p}.${card.id}.header`)"
+            :icon="card.icon"
+          >
+            <p v-if="card.intro" class="my-2">{{ $t(`${p}.${card.id}.content`) }}</p>
+            <TickList :items="card.items" />
+          </ListCard>
+        </div>
+      </ContentBlock>
+
+      <ContentBlock id="rules" class="scroll-mt-24">
+        <SectionTitle>{{ $t(`${p}.house-rules.header`) }}</SectionTitle>
+        <p class="my-2">{{ $t(`${p}.house-rules.content`) }}</p>
+
+        <div class="mt-3.5 grid auto-rows-fr grid-cols-1 gap-3 tablet-pt:grid-cols-3">
+          <div
+            v-for="rule in rules"
+            :key="rule.key"
+            class="flex min-w-0 items-start gap-3 rounded-card border border-stone bg-white p-3 text-[13px]"
+          >
+            <span
+              class="inline-grid h-[38px] w-[38px] flex-none place-items-center rounded-full bg-ice text-ink"
+            >
+              <component :is="rule.icon" class="h-5 w-5" aria-hidden="true" />
+            </span>
+            <p class="m-0">{{ $t(`${p}.house-rules.list.${rule.key}`) }}</p>
+          </div>
+        </div>
+
+        <ListCard
+          id="parking"
+          blue
+          class="mt-4 scroll-mt-24"
+          :title="$t(`${p}.parking.header`)"
+          :icon="CircleParking"
+        >
+          <TickList light :items="parkingList" />
+        </ListCard>
+      </ContentBlock>
+    </PageContainer>
   </div>
-
-  <div class="mb-8">
-    <h2 class="text-3xl font-serif font-bold mb-6 text-slate-900 border-l-4 border-villa-beige-400 pl-4">
-      {{ $t('page.practical-information.info-card.pool.header') }}
-    </h2>
-
-    <p class="text-slate-900 leading-relaxed">
-      {{ $t('page.practical-information.info-card.pool.content') }}
-    </p>
-  </div>
-
-  <div class="grid grid-cols-1 desktop:grid-cols-2 gap-8 mb-32">
-    <div class="bg-villa-beige-300 rounded-3xl p-8 desktop:p-12 flex flex-col shadow-xl">
-      <div class="flex items-center gap-5 mb-6">
-        <div class="p-4 rounded-2xl shadow-sm bg-sky-50 border border-sky-100">
-          <Waves class="w-7 h-7 text-sky-600" />
-        </div>
-        <div>
-          <h2 class="text-2xl font-serif font-bold text-slate-900t">
-            {{ $t('page.practical-information.info-card.swimming-pool.header') }}
-          </h2>
-        </div>
-      </div>
-
-      <ul class="text-slate-700 space-y-3 mb-6 flex-grow">
-        
-        <li class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-
-          <p class="text-slate-900 leading-relaxed">
-            {{ $t('page.practical-information.info-card.swimming-pool.list.guarded') }}
-          </p>
-        </li>
-
-        <li class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-
-          <p class="text-slate-900 leading-relaxed">
-            {{ $t('page.practical-information.info-card.swimming-pool.list.kids') }}
-          </p>
-        </li>
-
-        <li class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-
-          <p class="text-slate-900 leading-relaxed">
-            {{ $t('page.practical-information.info-card.swimming-pool.list.glasses') }}
-          </p>
-        </li>
-
-        <li class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-
-          <p class="text-slate-900 leading-relaxed">
-            {{ $t('page.practical-information.info-card.swimming-pool.list.salt-electrolysis-system') }}
-          </p>
-        </li>
-      </ul>
-    </div>
-
-    <div class="bg-villa-beige-300 rounded-3xl p-8 desktop:p-12 flex flex-col shadow-xl">
-      <div class="flex items-center gap-5 mb-6">
-        <div class="p-4 rounded-2xl shadow-sm bg-indigo-50 border border-indigo-100">
-          <House class="w-7 h-7 text-indigo-600" />
-        </div>
-        <div>
-          <h2 class="text-2xl font-serif font-bold text-slate-900 leading-tight">
-            {{ $t('page.practical-information.info-card.poolhouse.header') }}
-          </h2>
-        </div>
-      </div>
-
-      <ul class="text-slate-700 space-y-3 flex-grow">
-        <li class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-
-          <p class="text-slate-900 leading-relaxed">
-            {{ $t('page.practical-information.info-card.poolhouse.list.douche-toilet') }}
-          </p>
-        </li>
-
-        <li class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-
-          <p class="text-slate-900 leading-relaxed">
-            {{ $t('page.practical-information.info-card.poolhouse.list.cutterly') }}
-          </p>
-        </li>
-
-        <li class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-
-          <p class="text-slate-900 leading-relaxed">
-            {{ $t('page.practical-information.info-card.poolhouse.list.sport-games') }}
-          </p>
-        </li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="grid grid-cols-1 desktop:grid-cols-2 gap-8 mb-8">
-    <div class="bg-villa-beige-300 rounded-3xl p-8 desktop:p-12 flex flex-col shadow-xl">
-      <div class="flex items-center gap-5 mb-6">
-        <div class="p-4 rounded-2xl shadow-sm bg-green-50 border border-green-100">
-          <Leaf class="w-7 h-7 text-green-600" />
-        </div>
-        <div>
-          <h2 class="text-2xl font-serif font-bold text-slate-900 leading-tight">
-            {{ $t('page.practical-information.info-card.environment-energy.header') }}
-          </h2>
-        </div>
-      </div>
-
-      <ul class="text-slate-900 space-y-3 flex-grow">
-        <li class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-
-          {{ $t('page.practical-information.info-card.environment-energy.list.solar-panels') }}
-        </li>
-
-        <li class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-
-          {{ $t('page.practical-information.info-card.environment-energy.list.ev') }}
-        </li>
-
-        <li class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-
-          {{ $t('page.practical-information.info-card.environment-energy.list.drinking-water') }}
-        </li>
-
-         <li class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-
-          {{ $t('page.practical-information.info-card.environment-energy.list.waste-separation') }}
-        </li>
-      </ul>
-    </div>
-
-    <div class="bg-villa-beige-300 rounded-3xl p-8 desktop:p-12 flex flex-col shadow-xl">
-      <div class="flex items-center gap-5 mb-6">
-        <div class="p-4 rounded-2xl shadow-sm bg-orange-50 border border-orange-100">
-          <Flame class="w-7 h-7 text-orange-600" />
-        </div>
-        <div>
-          <h2 class="text-2xl font-serif font-bold text-slate-900 leading-tight">
-            {{ $t('page.practical-information.info-card.barbecue.header') }}
-          </h2>
-        </div>
-      </div>
-
-      <ul class="text-slate-700 space-y-3 flex-grow">
-        <p class="text-slate-900 leading-relaxed mb-8">
-          {{ $t('page.practical-information.info-card.barbecue.content') }}
-        </p>
-
-        <li class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-
-          <p class="text-slate-900 leading-relaxed">
-            {{ $t('page.practical-information.info-card.barbecue.list.bbq') }}
-          </p>
-        </li>
-
-        <li class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-
-          <p class="text-slate-900 leading-relaxed">
-            {{ $t('page.practical-information.info-card.barbecue.list.moved') }}
-          </p>
-        </li>
-
-        <li class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-
-          <p class="text-slate-900 leading-relaxed">
-            {{ $t('page.practical-information.info-card.barbecue.list.check') }}
-          </p>
-        </li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-    <div class="bg-white p-8 desktop:p-12 rounded-3xl shadow-xl tablet-pt:col-span-1 tablet-pt:cols-span-2 desktop:col-span-2">
-      <h2 class="text-3xl font-serif font-bold mb-6 text-slate-900 border-l-4 border-[#93a9c6] pl-4">
-        {{ $t('page.practical-information.info-card.house-rules.header') }}
-      </h2>
-
-      <p class="mb-8">
-        {{ $t('page.practical-information.info-card.house-rules.content') }}
-      </p>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-          
-          <p class="text-slate-900 leading-relaxed">
-            {{ $t('page.practical-information.info-card.house-rules.list.respect') }}
-          </p>
-        </div>
-
-         <div class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-          
-          <p class="text-slate-900 leading-relaxed">
-            {{ $t('page.practical-information.info-card.house-rules.list.pets') }}
-          </p>
-        </div>
-
-         <div class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-          
-          <p class="text-slate-900 leading-relaxed">
-            {{ $t('page.practical-information.info-card.house-rules.list.smoke-free') }}
-          </p>
-        </div>
-
-         <div class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-          
-          <p class="text-slate-900 leading-relaxed">
-            {{ $t('page.practical-information.info-card.house-rules.list.party') }}
-          </p>
-        </div>
-
-         <div class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-          
-          <p class="text-slate-900 leading-relaxed">
-            {{ $t('page.practical-information.info-card.house-rules.list.groups') }}
-          </p>
-        </div>
-
-         <div class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-          
-          <p class="text-slate-900 leading-relaxed">
-            {{ $t('page.practical-information.info-card.house-rules.list.visitors') }}
-          </p>
-        </div>
-
-         <div class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-          
-          <p class="text-slate-900 leading-relaxed">
-            {{ $t('page.practical-information.info-card.house-rules.list.trash') }}
-          </p>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-          
-          <p class="text-slate-900 leading-relaxed">
-            {{ $t('page.practical-information.info-card.house-rules.list.fire') }}
-          </p>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-          
-          <p class="text-slate-900 leading-relaxed">
-            {{ $t('page.practical-information.info-card.house-rules.list.max') }}
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <div class="bg-[#93a9c6] p-8 desktop:p-12 rounded-3xl shadow-xl text-white flex flex-col justify-start">
-      <h2 class="text-3xl font-serif font-bold mb-6 border-l-4 border-white pl-4">
-        {{ $t('page.practical-information.info-card.parking.header') }}
-      </h2>
-
-      <div class="space-y-4">
-        <div class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-
-          <p class="leading-relaxed">
-            {{ $t('page.practical-information.info-card.parking.list.places') }}    
-          </p>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-
-          <p class="leading-relaxed">
-            {{ $t('page.practical-information.info-card.parking.list.charging') }}   
-          </p> 
-        </div>
-
-        <div class="flex items-center gap-3">
-          <span class="flex-shrink-0 w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs">
-            <Check class="w-4 h-4" />
-          </span>
-
-          <p class="leading-relaxed">
-            {{ $t('page.practical-information.info-card.parking.list.loading-cable') }}   
-          </p> 
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-</div>
 </template>
