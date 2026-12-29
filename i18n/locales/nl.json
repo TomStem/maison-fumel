@@ -442,6 +442,19 @@
                     "form": "klik hier"
                 }
             }
+        },
+        "privacy-policy": {
+            "intro": "Le Petit Wren is een vakantiewoning in Fumel (Frankrijk). Uw privacy vinden wij belangrijk. Op deze pagina leest u welke gegevens worden verwerkt als u deze website bezoekt of contact met ons opneemt.",
+            "visitWebsiteHeader": "Bezoek aan de website",
+            "visitWebsiteContent": "Wij volgen u niet: deze website gebruikt geen statistieken, advertenties of trackingsoftware, en u hoeft geen account aan te maken of gegevens in te vullen. De partij die de website host, kan technische gegevens zoals uw IP-adres verwerken om de website te tonen en te beveiligen.",
+            "emailContactHeader": "Contact per e-mail",
+            "emailContactContent": "Stuurt u een e-mail naar {mailto}, dan gebruiken wij uw naam, e-mailadres en de inhoud van uw bericht alleen om uw vraag te beantwoorden. Wij bewaren deze gegevens niet langer dan daarvoor nodig is, tenzij de wet een langere termijn voorschrijft.",
+            "externalHeader": "Boekingen en externe websites",
+            "externalContent": "Reserveringen lopen via Agence Sud'Arrange. Gegevens die u via hun website of per e-mail aan Sud'Arrange doorgeeft, vallen onder hun privacybeleid. Dat geldt ook voor andere websites waarnaar wij verwijzen, zoals die met toeristische informatie over de regio.",
+            "cookiesHeader": "Cookies",
+            "cookiesContent": "Wij gebruiken geen tracking- of advertentiecookies. Er wordt alleen een functionele cookie geplaatst (i18n_redirected) die uw taalkeuze een jaar lang onthoudt. Daarvoor is geen toestemming nodig. U kunt deze cookie altijd via uw browser verwijderen.",
+            "rightsHeader": "Uw rechten",
+            "rightsContent": "U kunt ons vragen welke gegevens wij van u hebben en deze laten aanpassen of verwijderen. Stuur daarvoor een e-mail naar {mailto}. Komen we er samen niet uit, dan kunt u ook terecht bij de privacytoezichthouder."
         }
     },
     "footer": {

@@ -8,6 +8,7 @@ const sections = [
   { header: 'emailContactHeader', content: 'emailContactContent', mail: true },
   { header: 'externalHeader', content: 'externalContent' },
   { header: 'cookiesHeader', content: 'cookiesContent' },
+  { header: 'rightsHeader', content: 'rightsContent', mail: true },
 ];
 </script>
 

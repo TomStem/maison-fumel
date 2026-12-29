@@ -442,6 +442,19 @@
                     "form": "click here"
                 }
             }
+        },
+        "privacy-policy": {
+            "intro": "Le Petit Wren is a holiday home in Fumel (France). Your privacy matters to us. This page explains which data is processed when you visit this website or contact us.",
+            "visitWebsiteHeader": "Visiting the website",
+            "visitWebsiteContent": "We do not track you: this website uses no statistics, advertising or tracking software, and you do not need to create an account or enter any details. The company hosting the website may process technical data, such as your IP address, to deliver and secure the website.",
+            "emailContactHeader": "Contact by e-mail",
+            "emailContactContent": "If you send an e-mail to {mailto}, we use your name, e-mail address and message only to answer your enquiry. We do not keep this data longer than needed for that, unless the law requires a longer period.",
+            "externalHeader": "Bookings and external websites",
+            "externalContent": "Reservations are handled by Agence Sud'Arrange. Data you give Sud'Arrange through their website or by e-mail falls under their privacy policy. The same applies to other websites we link to, such as those with tourist information about the region.",
+            "cookiesHeader": "Cookies",
+            "cookiesContent": "We do not use tracking or advertising cookies. Only one functional cookie (i18n_redirected) is set, to remember your language choice for one year. It does not require your consent. You can delete it at any time in your browser.",
+            "rightsHeader": "Your rights",
+            "rightsContent": "You can ask us what data we hold about you and have it corrected or deleted. Send an e-mail to {mailto}. If we cannot sort it out together, you can also contact the data protection authority."
         }
     },
     "footer": {

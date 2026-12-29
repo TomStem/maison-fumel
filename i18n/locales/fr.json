@@ -442,6 +442,19 @@
                     "form": "cliquez ici"
                 }
             }
+        },
+        "privacy-policy": {
+            "intro": "Le Petit Wren est une maison de vacances située à Fumel (France). Le respect de votre vie privée est important pour nous. Cette page explique quelles données sont traitées lorsque vous visitez ce site ou nous contactez.",
+            "visitWebsiteHeader": "Visite du site",
+            "visitWebsiteContent": "Nous ne vous suivons pas : ce site n'utilise ni statistiques, ni publicité, ni logiciel de suivi, et vous n'avez pas à créer de compte ou à saisir des données. L'hébergeur du site peut traiter des données techniques, comme votre adresse IP, afin d'afficher et de sécuriser le site.",
+            "emailContactHeader": "Contact par e-mail",
+            "emailContactContent": "Si vous envoyez un e-mail à {mailto}, nous utilisons votre nom, votre adresse e-mail et le contenu de votre message uniquement pour répondre à votre demande. Nous ne conservons pas ces données plus longtemps que nécessaire, sauf si la loi impose une durée plus longue.",
+            "externalHeader": "Réservations et sites externes",
+            "externalContent": "Les réservations sont gérées par l'Agence Sud'Arrange. Les données que vous communiquez à Sud'Arrange via son site ou par e-mail relèvent de sa politique de confidentialité. Il en va de même pour les autres sites vers lesquels nous renvoyons, comme ceux d'information touristique sur la région.",
+            "cookiesHeader": "Cookies",
+            "cookiesContent": "Nous n'utilisons aucun cookie de suivi ou publicitaire. Seul un cookie fonctionnel (i18n_redirected) est déposé pour mémoriser votre choix de langue pendant un an. Il ne nécessite pas votre consentement. Vous pouvez le supprimer à tout moment dans votre navigateur.",
+            "rightsHeader": "Vos droits",
+            "rightsContent": "Vous pouvez nous demander quelles données nous détenons sur vous et les faire corriger ou supprimer. Envoyez pour cela un e-mail à {mailto}. Si nous ne trouvons pas de solution ensemble, vous pouvez aussi vous adresser à l'autorité de protection des données."
         }
     },
     "footer": {

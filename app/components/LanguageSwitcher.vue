@@ -77,47 +77,54 @@ onClickOutside(root, () => close());
 </script>
 
 <template>
-  <div ref="root" class="relative">
-    <button
-      ref="trigger"
-      type="button"
-      class="flex items-center gap-1 rounded p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-      aria-haspopup="menu"
-      :aria-expanded="isOpen"
-      :aria-label="`${t('navigation.language')}: ${currentName}`"
-      @click="toggle"
-      @keydown.down.prevent="open"
-    >
-      <span
-        class="fi !h-4 !w-[22px] rounded-sm shadow-[0_0_0_1px_rgba(255,255,255,.7)]"
-        :class="`fi-${localeToFlag[locale]}`"
-      />
-      <span class="text-[10px]" aria-hidden="true">▾</span>
-    </button>
+  <!-- Pages are prerendered in Dutch and hydration keeps those classes, so render on the client -->
+  <ClientOnly>
+    <div ref="root" class="relative">
+      <button
+        ref="trigger"
+        type="button"
+        class="flex items-center gap-1 rounded p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        aria-haspopup="menu"
+        :aria-expanded="isOpen"
+        :aria-label="`${t('navigation.language')}: ${currentName}`"
+        @click="toggle"
+        @keydown.down.prevent="open"
+      >
+        <span
+          class="fi !h-4 !w-[22px] rounded-sm shadow-[0_0_0_1px_rgba(255,255,255,.7)]"
+          :class="`fi-${localeToFlag[locale]}`"
+        />
+        <span class="text-[10px]" aria-hidden="true">▾</span>
+      </button>
 
-    <ul
-      v-show="isOpen"
-      ref="menu"
-      role="menu"
-      class="absolute right-0 top-full z-10 mt-2 min-w-[10rem] list-none rounded-card bg-white p-1 shadow-card"
-      @keydown="onMenuKeydown"
-    >
-      <li v-for="language in languages" :key="language.code" role="none">
-        <button
-          type="button"
-          role="menuitemradio"
-          tabindex="-1"
-          :aria-checked="language.code === locale"
-          class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[13px] font-medium text-ink hover:bg-butter focus-visible:bg-butter focus-visible:outline-none aria-checked:font-bold"
-          @click="select(language.code)"
-        >
-          <span
-            class="fi !h-4 !w-[22px] rounded-sm shadow-[0_0_0_1px_#e6e2d6]"
-            :class="`fi-${localeToFlag[language.code]}`"
-          />
-          {{ language.name }}
-        </button>
-      </li>
-    </ul>
-  </div>
+      <ul
+        v-show="isOpen"
+        ref="menu"
+        role="menu"
+        class="absolute right-0 top-full z-10 mt-2 min-w-[10rem] list-none rounded-card bg-white p-1 shadow-card"
+        @keydown="onMenuKeydown"
+      >
+        <li v-for="language in languages" :key="language.code" role="none">
+          <button
+            type="button"
+            role="menuitemradio"
+            tabindex="-1"
+            :aria-checked="language.code === locale"
+            class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[13px] font-medium text-ink hover:bg-butter focus-visible:bg-butter focus-visible:outline-none aria-checked:font-bold"
+            @click="select(language.code)"
+          >
+            <span
+              class="fi !h-4 !w-[22px] rounded-sm shadow-[0_0_0_1px_#e6e2d6]"
+              :class="`fi-${localeToFlag[language.code]}`"
+            />
+            {{ language.name }}
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <template #fallback>
+      <div class="h-6 w-[42px]" />
+    </template>
+  </ClientOnly>
 </template>
