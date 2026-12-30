@@ -32,12 +32,6 @@ const afternoonClasses: Record<AvailabilityStatus, string> = {
   booked: 'to-booked',
 };
 
-const splitSwatchClasses = [
-  'border-transparent bg-gradient-to-br from-50% to-50% bg-origin-border',
-  morningClasses.booked,
-  afternoonClasses.available,
-];
-
 const statusLabel = (status: AvailabilityStatus) =>
   t(`page.book-now.status.${status}`);
 

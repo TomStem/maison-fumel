@@ -154,7 +154,7 @@
   outline-offset: 2px;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .lightbox-categories {
     top: 12px;
     right: 150px;

@@ -73,3 +73,9 @@ bun run preview
 ```
 
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+
+## Adding a photo
+
+1. Put the file in `public/images/huis` or `public/images/region`.
+2. Add it to the list in `app/pages/photos.vue`, with a caption key under `page.photos.captions` in `i18n/locales/*.json`.
+3. Run `npm run thumbs` to make the thumbnail and commit everything, including `app/data/photo-meta.json`.

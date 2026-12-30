@@ -32,6 +32,19 @@ function dismiss(pswp: PhotoSwipe) {
   else pswp.destroy();
 }
 
+// Vertical wheel scrolls a horizontal row instead of the (blocked) page
+function scrollWithWheel(row: HTMLElement) {
+  row.addEventListener(
+    'wheel',
+    (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      row.scrollLeft += event.deltaY || event.deltaX;
+    },
+    { passive: false },
+  );
+}
+
 export function usePhotoLightbox() {
   const { t, te } = useI18n();
   let ownsLightbox = false;
@@ -80,6 +93,8 @@ export function usePhotoLightbox() {
   ): HTMLElement | undefined {
     const thumbs = Array.from(root.querySelectorAll<HTMLElement>('[data-lightbox-thumb]'));
     const wide = window.matchMedia('(min-width: 1024px)');
+    // From here the category buttons fit on the same row as the counter and close button
+    const extraWide = window.matchMedia('(min-width: 1280px)');
     let switching = false;
     let categoryButton: HTMLElement | undefined;
 
@@ -112,7 +127,9 @@ export function usePhotoLightbox() {
       errorMsg: t('common.lightbox.error'),
       // Room for the caption (and the thumbnail strip on desktop) below the photo
       paddingFn: () => {
-        if (wide.matches) return { top: 56, bottom: 136, left: 72, right: 72 };
+        if (wide.matches) {
+          return { top: categories && !extraWide.matches ? 104 : 56, bottom: 136, left: 72, right: 72 };
+        }
         return { top: categories ? 104 : 48, bottom: 64, left: 0, right: 0 };
       },
     });
@@ -160,16 +177,7 @@ export function usePhotoLightbox() {
           });
           el.append(list);
 
-          // Vertical wheel scrolls the strip instead of the (blocked) page
-          list.addEventListener(
-            'wheel',
-            (event) => {
-              event.preventDefault();
-              event.stopPropagation();
-              list.scrollLeft += event.deltaY || event.deltaX;
-            },
-            { passive: false },
-          );
+          scrollWithWheel(list);
 
           let first = true;
           const sync = () => {
@@ -213,10 +221,13 @@ export function usePhotoLightbox() {
               list.append(button);
             });
             el.append(list);
+            scrollWithWheel(el);
 
             const current = list.children[categories.items.findIndex((item) => item.id === categories.current)];
             if (current instanceof HTMLElement) {
-              list.scrollLeft = current.offsetLeft - (list.clientWidth - current.offsetWidth) / 2;
+              requestAnimationFrame(() => {
+                el.scrollLeft = current.offsetLeft - (el.clientWidth - current.offsetWidth) / 2;
+              });
               categoryButton = current;
             }
           },
