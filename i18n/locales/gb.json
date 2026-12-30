@@ -12,6 +12,7 @@
         "menu": "Menu"
     },
     "common": {
+        "open-contact-form": "Open contact form",
         "check-availability": "Check availability",
         "all-photos": "All photos",
         "lightbox": {
@@ -22,6 +23,33 @@
             "error": "This photo could not be loaded",
             "go-to-photo": "Go to photo {number}",
             "categories": "Categories"
+        }
+    },
+    "seo": {
+        "home": {
+            "title": "Le Petit Wren – Holiday home with private pool in Fumel",
+            "description": "Holiday home Le Petit Wren in Fumel, Lot-et-Garonne: sleeps 8 guests, with 4 bedrooms, 2 bathrooms, a private pool and a 4,000 m² enclosed garden."
+        },
+        "the-house": {
+            "description": "Discover Le Petit Wren: 4 bedrooms, 2 bathrooms, a spacious kitchen-diner, a private pool with pool house and a 4,000 m² enclosed garden in Fumel."
+        },
+        "photos": {
+            "description": "Browse photos of holiday home Le Petit Wren in Fumel: the house, the bedrooms, the private pool, the garden and the surroundings in Lot-et-Garonne."
+        },
+        "area": {
+            "description": "The area around Le Petit Wren in Fumel, Lot-et-Garonne: Cahors wines, markets, bastide villages, castles, cycling, walking, canoeing and golf."
+        },
+        "practical-information": {
+            "description": "Practical information about Le Petit Wren in Fumel: how to get there by car or by air (Bergerac, Toulouse, Bordeaux), the pool and the pool house."
+        },
+        "book-now": {
+            "description": "Book holiday home Le Petit Wren in Fumel for up to 8 guests. Check availability and make your reservation through Agence Sud'Arrange."
+        },
+        "contact": {
+            "description": "Questions about Le Petit Wren in Fumel or about booking? Contact Agence Sud'Arrange by phone, e-mail or through the contact form."
+        },
+        "privacy-policy": {
+            "description": "Privacy policy of Le Petit Wren, a holiday home in Fumel: which data is processed when you visit this website or contact us."
         }
     },
     "page": {
@@ -265,6 +293,26 @@
             }
         },
         "area": {
+            "map": {
+                "label": "Map of the area around Le Petit Wren",
+                "house": "Le Petit Wren",
+                "hour": "h",
+                "on-the-way": "On the way: {places}",
+                "show-all": "Show all",
+                "hint": "Click the map to zoom with the scroll wheel",
+                "read-more": "Read more on Wikipedia",
+                "read-more-lang": "Read more on Wikipedia ({lang})",
+                "photo": "Photo"
+            },
+            "sights": {
+                "Q22939868": "The château of Lavercantière, rebuilt from the 17th century on the foundations of a medieval castle. The original plan was never completed. A listed historic monument since 1991.",
+                "Q17778625": "A 12th-century Romanesque church in the hamlet of Milhac near Blanquefort-sur-Briolance, once part of a priory. Inside are capitals carved with pine cones and two doves drinking from one chalice. A listed historic monument since 1925.",
+                "Q3580341": "Catholic village church in Aigueparse (commune of Mazeyrolles), in the Dordogne. A listed historic monument since 1940.",
+                "Q18342583": "Church of Cuzorn, built around 1100 as a pilgrimage church for Saint Julian of Brioude. It has a single nave, a semicircular apse and a transept with two small apses. The bell-tower porch dates from 1879-1880.",
+                "Q2969975": "15th-century castle, remodelled in the Renaissance: a rectangular main building with round towers with machicolations and a square keep, set in a park. The lordship was raised to a marquisate by Louis XIII in 1616. A listed monument since 1925.",
+                "Q5118792": "Castle in Salviac, built on a 13th-century medieval manor house and remodelled around 1500 around a round stair tower. It has been a listed monument since 1962. According to the available source it is privately owned and not open to the public, so it can only be seen from outside.",
+                "Q22939842": "The château of Thégra, rebuilt in the second half of the 15th century: a rectangular main building with three round towers, one of which holds a spiral staircase. It was a Protestant stronghold from 1574 to 1580. It was altered again in the 18th century."
+            },
             "info-card": {
                 "the-area": {
                     "links-header": "Websites with information about Fumel and the surrounding area:",
@@ -272,7 +320,6 @@
                     "content": "Fumel is located in the heart of Southwest France, on the border of the Lot-et-Garonne and Dordogne departments—a region renowned for its peace, space, and authentic French atmosphere. Here you will find rolling hills, sun-drenched vineyards, medieval bastide villages, and vast nature, far from mass tourism but with everything within reach for a wonderful holiday. {newline} The Fumel area is ideal for walking and cycling enthusiasts. Small country lanes lead past sunflower fields, plum orchards, and charming villages with inviting markets and terraces. In summer, the region comes alive with antique fairs (brocantes), evening markets, and local festivals where you can enjoy regional products, music, and the relaxed French lifestyle. {newline} Culture lovers will also find plenty to explore. In the immediate vicinity lie beautiful bastide villages with narrow streets, historic squares, and impressive castles. Visit local markets featuring foie gras, walnuts, cheeses, and regional wines, or settle onto a terrace for a long lunch in the sun. {newline} The River Lot offers plenty of recreational opportunities: canoeing, fishing, or simply relaxing by the water. Additionally, there are several golf courses, wine estates, and scenic routes for day trips through the Lot-et-Garonne, Dordogne, and Lot departments. {newline} {links} {newLine} {footer}"
                 },
                 "chateau-de-bonaguil": {
-                    "badge": "5 minutes",
                     "header": "Château de Bonaguil",
                     "content": "Château de Bonaguil is located just 5 minutes from Le Petit Wren. From the top of a rocky outcrop, this castle and its medieval village dominate the valley. It represents a unique combination of impressive proportions and remarkably good preservation. Whether on a guided tour or exploring at your own pace, Bonaguil will immerse you in medieval history."
                 },
@@ -445,8 +492,7 @@
             "info-card": {
                 "booking": {
                     "header": "Bookings",
-                    "content": "To make a reservation or for specific enquiries about the property, please use the contact form on the Agence Sud'Arrange website.",
-                    "link": "Click here to go to the contact form"
+                    "content": "To make a reservation or for specific enquiries about the property, please use the contact form on the Agence Sud'Arrange website."
                 }
             },
             "periods": {
@@ -484,15 +530,14 @@
             "info-card": {
                 "booking": {
                     "header": "For enquiries regarding the property and bookings",
-                    "content": "Agence Sud'Arrange {newline} Phone: + 33 658 31 66 63 {newline} {mailto} {newline} Contact form {form}",
-                    "form": "click here"
+                    "content": "Agence Sud'Arrange {newline} Phone: + 33 658 31 66 63 {newline} {mailto} {newline} Contact form {form}"
                 }
             }
         },
         "privacy-policy": {
             "intro": "Le Petit Wren is a holiday home in Fumel (France). Your privacy matters to us. This page explains which data is processed when you visit this website or contact us.",
             "visitWebsiteHeader": "Visiting the website",
-            "visitWebsiteContent": "We do not track you: this website uses no statistics, advertising or tracking software, and you do not need to create an account or enter any details. The company hosting the website may process technical data, such as your IP address, to deliver and secure the website.",
+            "visitWebsiteContent": "We do not track you: this website uses no statistics, advertising or tracking software, and you do not need to create an account or enter any details. The company hosting the website may process technical data, such as your IP address, to deliver and secure the website. On the Area page, map images are loaded from OpenStreetMap, which therefore receives your IP address.",
             "emailContactHeader": "Contact by e-mail",
             "emailContactContent": "If you send an e-mail to {mailto}, we use your name, e-mail address and message only to answer your enquiry. We do not keep this data longer than needed for that, unless the law requires a longer period.",
             "externalHeader": "Bookings and external websites",

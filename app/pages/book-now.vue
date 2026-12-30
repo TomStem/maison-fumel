@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ExternalLink } from '@lucide/vue';
 import type { DayAvailability } from '~/types/availability';
 
 defineOptions({
@@ -235,7 +236,8 @@ onMounted(async () => {
               variant="solid"
               class="mt-2 !whitespace-normal text-center"
             >
-              {{ $t('page.book-now.info-card.booking.link') }}
+              {{ $t('common.open-contact-form') }}
+              <ExternalLink class="ml-1.5 h-[14px] w-[14px] flex-none" aria-hidden="true" />
             </AppButton>
           </div>
         </div>

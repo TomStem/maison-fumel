@@ -24,12 +24,117 @@ const websites = [
 ];
 
 const places = [
-  { key: 'chateau-de-bonaguil', image: '/images/region/22-bonaguil.jpg', badge: true },
+  { key: 'chateau-de-bonaguil', image: '/images/region/22-bonaguil.jpg' },
   { key: 'monpazier', image: '/images/region/monzapier.png' },
   { key: 'chateau-de-biron', image: '/images/region/biron.png' },
   { key: 'rocamadour', image: '/images/region/roca.png' },
   { key: 'gouffre-de-padirac', image: '/images/region/gouffre.png' },
 ];
+
+const selected = ref<string | null>(null);
+const mapPane = ref<HTMLElement>();
+const list = ref<HTMLElement>();
+
+// After a click the selection stays put until the visitor scrolls again by themselves.
+let locked = false;
+let observer: IntersectionObserver | undefined;
+let timer: ReturnType<typeof setTimeout> | undefined;
+let stop: (() => void)[] = [];
+
+const choose = (key: string | null) => {
+  selected.value = key;
+  locked = true;
+  const card = key && list.value?.querySelector<HTMLElement>(`[data-place="${key}"]`);
+  if (card && !inBand(card.getBoundingClientRect())) {
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    card.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
+  }
+};
+
+// The strip of the viewport in which a card counts as "being read":
+// just under the sticky map on narrow screens, around the middle next to the map on wide ones.
+const band = () => {
+  const height = window.innerHeight;
+  if (window.matchMedia('(min-width: 1024px)').matches) return [height * 0.3, height * 0.6];
+  const top = (mapPane.value?.getBoundingClientRect().bottom ?? 0) + 8;
+  return [top, top + height * 0.2];
+};
+
+const inBand = (rect: DOMRect) => {
+  const [top, bottom] = band() as [number, number];
+  return rect.bottom > top && rect.top < bottom;
+};
+
+const sync = () => {
+  if (locked || !list.value) return;
+  const [top, bottom] = band() as [number, number];
+  let best: string | null = null;
+  let bestOverlap = 0;
+  let below = true;
+  for (const card of list.value.querySelectorAll<HTMLElement>('[data-place]')) {
+    const rect = card.getBoundingClientRect();
+    const overlap = Math.min(rect.bottom, bottom) - Math.max(rect.top, top);
+    if (overlap > bestOverlap) {
+      best = card.dataset.place!;
+      bestOverlap = overlap;
+    }
+    if (rect.top <= bottom) below = false;
+  }
+  if (best) selected.value = best;
+  else if (below) selected.value = null; // above the first card: back to the overview
+};
+
+// Debounced, so fast scrolling does not make the map jump around.
+const schedule = () => {
+  clearTimeout(timer);
+  timer = setTimeout(sync, 200);
+};
+
+const observe = () => {
+  observer?.disconnect();
+  if (!list.value) return;
+  const height = window.innerHeight;
+  const [top, bottom] = band() as [number, number];
+  observer = new IntersectionObserver(schedule, {
+    rootMargin: `${-Math.round(top)}px 0px ${-Math.round(height - bottom)}px 0px`,
+    threshold: [0, 0.01, 0.25, 0.5, 0.75, 1],
+  });
+  list.value.querySelectorAll('[data-place]').forEach(card => observer!.observe(card));
+};
+
+onMounted(() => {
+  observe();
+  let resizeTimer: ReturnType<typeof setTimeout>;
+  const onResize = () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(observe, 200);
+  };
+  const unlock = () => {
+    locked = false;
+  };
+  const onPointerDown = (event: PointerEvent) => {
+    if (event.target === document.documentElement) unlock(); // scrollbar drag
+  };
+  window.addEventListener('resize', onResize);
+  window.addEventListener('wheel', unlock, { passive: true });
+  window.addEventListener('touchmove', unlock, { passive: true });
+  window.addEventListener('keydown', unlock);
+  window.addEventListener('pointerdown', onPointerDown);
+  stop = [
+    () => clearTimeout(resizeTimer),
+    () => window.removeEventListener('resize', onResize),
+    () => window.removeEventListener('wheel', unlock),
+    () => window.removeEventListener('touchmove', unlock),
+    () => window.removeEventListener('keydown', unlock),
+    () => window.removeEventListener('pointerdown', onPointerDown),
+  ];
+});
+
+onBeforeUnmount(() => {
+  clearTimeout(timer);
+  observer?.disconnect();
+  stop.forEach(fn => fn());
+});
 </script>
 
 <template>
@@ -59,6 +164,30 @@ const places = [
           {{ paragraph }}
         </p>
       </InfoCard>
+
+      <ContentBlock>
+        <div class="flex flex-col gap-4 tablet-ls:grid tablet-ls:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] tablet-ls:gap-6">
+          <!-- Narrow: sticks under the header, the cards scroll beneath. Wide: sticks next to the cards. -->
+          <div
+            ref="mapPane"
+            class="sticky top-[58px] z-10 bg-butter pb-2 tablet-ls:top-[79px] tablet-ls:z-0 tablet-ls:col-start-2 tablet-ls:row-start-1 tablet-ls:self-start tablet-ls:bg-transparent tablet-ls:pb-0"
+          >
+            <AreaMap :selected="selected" @select="choose" />
+          </div>
+
+          <div ref="list" class="flex min-w-0 flex-col gap-4 tablet-ls:col-start-1 tablet-ls:row-start-1 tablet-ls:gap-6">
+            <AreaPlaceCard
+              v-for="place in places"
+              :key="place.key"
+              :data-place="place.key"
+              :place-key="place.key"
+              :image="place.image"
+              :selected="selected === place.key"
+              @select="choose"
+            />
+          </div>
+        </div>
+      </ContentBlock>
 
       <ContentBlock>
         <div class="mt-3.5 grid grid-cols-1 gap-4 tablet-pt:grid-cols-2">
@@ -93,46 +222,6 @@ const places = [
               {{ $t('page.area.info-card.the-area.footer') }}
             </p>
           </div>
-        </div>
-      </ContentBlock>
-
-      <ContentBlock>
-        <div class="grid grid-cols-1 gap-[22px] tablet-pt:auto-rows-fr">
-          <article
-            v-for="(place, index) in places"
-            :key="place.key"
-            class="relative grid min-w-0 items-center rounded-card border border-stone bg-white p-[9px] shadow-card"
-            :class="
-              index % 2
-                ? 'tablet-pt:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]'
-                : 'tablet-pt:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]'
-            "
-          >
-            <span
-              v-if="place.badge"
-              class="absolute left-[18px] top-[18px] rounded-full bg-butter px-3 py-[5px] text-xs font-bold text-ink"
-            >
-              {{ $t(`page.area.info-card.${place.key}.badge`) }}
-            </span>
-
-            <img
-              :src="place.image"
-              alt=""
-              loading="lazy"
-              class="h-[180px] w-full rounded-lg object-cover tablet-pt:h-full tablet-pt:min-h-[210px]"
-              :class="index % 2 ? 'tablet-pt:order-2' : ''"
-            >
-
-            <div class="px-2.5 pb-1 pt-3.5 tablet-pt:px-[22px] tablet-pt:py-2">
-              <h2 class="font-serif text-[19px] font-semibold leading-[1.15] text-ink">
-                {{ $t(`page.area.info-card.${place.key}.header`) }}
-              </h2>
-
-              <p class="my-2">
-                {{ $t(`page.area.info-card.${place.key}.content`) }}
-              </p>
-            </div>
-          </article>
         </div>
       </ContentBlock>
     </PageContainer>

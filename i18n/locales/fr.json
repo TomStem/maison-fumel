@@ -12,6 +12,7 @@
         "menu": "Menu"
     },
     "common": {
+        "open-contact-form": "Ouvrir le formulaire de contact",
         "check-availability": "Voir les disponibilités",
         "all-photos": "Toutes les photos",
         "lightbox": {
@@ -22,6 +23,33 @@
             "error": "Impossible de charger cette photo",
             "go-to-photo": "Aller à la photo {number}",
             "categories": "Catégories"
+        }
+    },
+    "seo": {
+        "home": {
+            "title": "Le Petit Wren – Maison de vacances avec piscine privée à Fumel",
+            "description": "Maison de vacances Le Petit Wren à Fumel, Lot-et-Garonne : 8 personnes, 4 chambres, 2 salles de bains, piscine privée et jardin clos de 4 000 m²."
+        },
+        "the-house": {
+            "description": "Découvrez Le Petit Wren : 4 chambres, 2 salles de bains, grande cuisine avec salle à manger, piscine privée avec pool house et jardin clos de 4 000 m² à Fumel."
+        },
+        "photos": {
+            "description": "Photos de la maison de vacances Le Petit Wren à Fumel : la maison, les chambres, la piscine privée, le jardin et les environs en Lot-et-Garonne."
+        },
+        "area": {
+            "description": "Les environs du Petit Wren à Fumel, Lot-et-Garonne : vins de Cahors, marchés, bastides, châteaux, vélo, randonnée, canoë et golf."
+        },
+        "practical-information": {
+            "description": "Informations pratiques sur Le Petit Wren à Fumel : accès en voiture ou en avion (Bergerac, Toulouse, Bordeaux), la piscine et le pool house."
+        },
+        "book-now": {
+            "description": "Réservez la maison de vacances Le Petit Wren à Fumel pour 8 personnes maximum. Consultez les disponibilités et réservez via l'Agence Sud'Arrange."
+        },
+        "contact": {
+            "description": "Une question sur Le Petit Wren à Fumel ou sur la réservation ? Contactez l'Agence Sud'Arrange par téléphone, e-mail ou via le formulaire de contact."
+        },
+        "privacy-policy": {
+            "description": "Politique de confidentialité du Petit Wren, maison de vacances à Fumel : quelles données sont traitées lorsque vous visitez ce site ou nous contactez."
         }
     },
     "page": {
@@ -265,6 +293,26 @@
             }
         },
         "area": {
+            "map": {
+                "label": "Carte des environs du Petit Wren",
+                "house": "Le Petit Wren",
+                "hour": "h",
+                "on-the-way": "En chemin : {places}",
+                "show-all": "Tout afficher",
+                "hint": "Cliquez sur la carte pour zoomer avec la molette",
+                "read-more": "En savoir plus sur Wikipédia",
+                "read-more-lang": "En savoir plus sur Wikipédia ({lang})",
+                "photo": "Photo"
+            },
+            "sights": {
+                "Q22939868": "Château de Lavercantière, reconstruit à partir du XVIIe siècle sur les fondations du château médiéval. Le plan prévu n’a jamais été achevé. Monument historique depuis 1991.",
+                "Q17778625": "Église romane du XIIe siècle au hameau de Milhac, près de Blanquefort-sur-Briolance, qui faisait partie d’un prieuré. À l’intérieur, des chapiteaux ornés de pommes de pin et de deux colombes buvant au même calice. Monument historique depuis 1925.",
+                "Q3580341": "Église catholique du village d’Aigueparse (commune de Mazeyrolles), en Dordogne. Classée monument historique depuis 1940.",
+                "Q18342583": "Église de Cuzorn, construite vers 1100 comme église de pèlerinage dédiée à saint Julien de Brioude. Elle a une nef unique, une abside en demi-cercle et un transept flanqué de deux absidioles. Le clocher-porche date de 1879-1880.",
+                "Q2969975": "Château du XVe siècle remanié à la Renaissance : un corps de logis rectangulaire, des tours rondes à mâchicoulis et un donjon carré, au milieu d'un parc. La seigneurie a été élevée en marquisat par Louis XIII en 1616. Monument inscrit depuis 1925.",
+                "Q5118792": "Château de Salviac, bâti sur une maison noble du XIIIe siècle et remanié vers 1500 autour d'une tour d'escalier ronde. Il est inscrit aux monuments historiques depuis 1962. D'après la source consultée, il est privé et fermé au public : on ne le voit que de l'extérieur.",
+                "Q22939842": "Le château de Thégra, reconstruit dans la seconde moitié du XVe siècle : un corps de logis rectangulaire et trois tours rondes, dont une abrite un escalier à vis. Il a été une forteresse protestante de 1574 à 1580. Il a de nouveau été remanié au XVIIIe siècle."
+            },
             "info-card": {
                 "the-area": {
                     "links-header": "Sites web d'informations sur Fumel et ses environs :",
@@ -272,7 +320,6 @@
                     "content": "Fumel se situe au cœur du Sud-Ouest de la France, à la frontière des départements du Lot-et-Garonne et de la Dordogne, une région réputée pour son calme, ses grands espaces et son atmosphère française authentique. Vous y trouverez des collines vallonnées, des vignobles ensoleillés, des bastides médiévales et une nature préservée, loin du tourisme de masse mais avec toutes les commodités à portée de main pour des vacances réussies. {newline} Les environs de Fumel sont parfaits pour les amateurs de randonnée et de vélo. De petites routes de campagne serpentent entre champs de tournesols, vergers de pruniers et villages pittoresques aux marchés et terrasses accueillants. En été, la région s'anime au rythme des brocantes, des marchés gourmands nocturnes et des festivals locaux où vous pourrez savourer les produits du terroir et la douceur de vivre à la française. {newline} Les passionnés de culture auront également fort à faire. À proximité immédiate se trouvent de magnifiques bastides aux ruelles étroites et places historiques, ainsi que des châteaux impressionnants. Visitez les marchés locaux riches en foie gras, noix, fromages et vins de la région, ou installez-vous en terrasse pour un long déjeuner au soleil. {newline} La rivière Lot offre de nombreuses possibilités de loisirs : canoë, pêche ou simple détente au bord de l'eau. De plus, vous trouverez divers terrains de golf, des domaines viticoles et des itinéraires pittoresques pour des escapades d'une journée à travers les départements du Lot-et-Garonne, de la Dordogne et du Lot. {newline} {links} {newLine} {footer}"
                 },
                 "chateau-de-bonaguil": {
-                    "badge": "5 minutes",
                     "header": "Château de Bonaguil",
                     "content": "Le Château de Bonaguil est situé à seulement 5 minutes du Petit Wren. Du haut d'un éperon rocheux, ce château et son village médiéval dominent la vallée. Il constitue une combinaison unique de proportions impressionnantes et d'un état de conservation remarquable. Lors d'une visite guidée ou libre, Bonaguil vous plongera dans l'histoire médiévale."
                 },
@@ -445,8 +492,7 @@
             "info-card": {
                 "booking": {
                     "header": "Réservations",
-                    "content": "Pour effectuer une réservation ou pour toute question spécifique sur la propriété, veuillez utiliser le formulaire de contact sur le site web d'Agence Sud'Arrange.",
-                    "link": "Cliquez ici pour accéder au formulaire de contact"
+                    "content": "Pour effectuer une réservation ou pour toute question spécifique sur la propriété, veuillez utiliser le formulaire de contact sur le site web d'Agence Sud'Arrange."
                 }
             },
             "periods": {
@@ -484,15 +530,14 @@
             "info-card": {
                 "booking": {
                     "header": "Pour toute question relative à la propriété et aux réservations",
-                    "content": "Agence Sud'Arrange {newline} Téléphone : + 33 658 31 66 63 {newline} {mailto} {newline} Formulaire de contact {form}",
-                    "form": "cliquez ici"
+                    "content": "Agence Sud'Arrange {newline} Téléphone : + 33 658 31 66 63 {newline} {mailto} {newline} Formulaire de contact {form}"
                 }
             }
         },
         "privacy-policy": {
             "intro": "Le Petit Wren est une maison de vacances située à Fumel (France). Le respect de votre vie privée est important pour nous. Cette page explique quelles données sont traitées lorsque vous visitez ce site ou nous contactez.",
             "visitWebsiteHeader": "Visite du site",
-            "visitWebsiteContent": "Nous ne vous suivons pas : ce site n'utilise ni statistiques, ni publicité, ni logiciel de suivi, et vous n'avez pas à créer de compte ou à saisir des données. L'hébergeur du site peut traiter des données techniques, comme votre adresse IP, afin d'afficher et de sécuriser le site.",
+            "visitWebsiteContent": "Nous ne vous suivons pas : ce site n'utilise ni statistiques, ni publicité, ni logiciel de suivi, et vous n'avez pas à créer de compte ou à saisir des données. L'hébergeur du site peut traiter des données techniques, comme votre adresse IP, afin d'afficher et de sécuriser le site. Sur la page Environnement, les images de la carte sont chargées depuis OpenStreetMap, qui reçoit donc votre adresse IP.",
             "emailContactHeader": "Contact par e-mail",
             "emailContactContent": "Si vous envoyez un e-mail à {mailto}, nous utilisons votre nom, votre adresse e-mail et le contenu de votre message uniquement pour répondre à votre demande. Nous ne conservons pas ces données plus longtemps que nécessaire, sauf si la loi impose une durée plus longue.",
             "externalHeader": "Réservations et sites externes",

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { House, Phone, Mail, FileText, MapPin } from '@lucide/vue';
+import { House, Phone, Mail, FileText, MapPin, ExternalLink } from '@lucide/vue';
 
 defineOptions({
   name: 'ContactPage',
@@ -20,9 +20,15 @@ const lines = computed(() =>
     .map((line) => line.trim()),
 );
 
+// Only the number itself is the tel: link, the label in front of it stays plain text.
+const phone = computed(() => {
+  const [label = '', number = ''] = lines.value[1]?.split(/(?=\+)/) ?? [];
+  return { label, number };
+});
+
 const rows = computed(() => [
   { icon: House, text: lines.value[0] },
-  { icon: Phone, text: lines.value[1] },
+  { icon: Phone, text: lines.value[1], phone: true },
   { icon: Mail, text: lines.value[2], href: `mailto:${email}` },
 ]);
 
@@ -55,7 +61,11 @@ const formUrl =
                 >
                   <component :is="row.icon" class="h-5 w-5" aria-hidden="true" />
                 </span>
-                <a v-if="row.href" :href="row.href" class="min-w-0 font-semibold text-ink underline">
+                <span v-if="row.phone" class="min-w-0">
+                  {{ phone.label }}
+                  <a href="tel:+33658316663" class="font-semibold text-ink underline">{{ phone.number }}</a>
+                </span>
+                <a v-else-if="row.href" :href="row.href" class="min-w-0 font-semibold text-ink underline">
                   {{ row.text }}
                 </a>
                 <span v-else class="min-w-0">{{ row.text }}</span>
@@ -63,12 +73,13 @@ const formUrl =
             </div>
 
             <div
-              class="mt-auto flex flex-col items-center gap-3 rounded-card bg-white p-3.5 text-center font-semibold text-ink tablet-pt:flex-row tablet-pt:py-3 tablet-pt:pl-[18px] tablet-pt:pr-3 tablet-pt:text-left"
+              class="mt-auto flex flex-col items-center gap-3 rounded-card bg-white p-3.5 text-center font-semibold text-ink tablet-pt:flex-row tablet-pt:flex-wrap tablet-pt:py-3 tablet-pt:pl-[18px] tablet-pt:pr-3 tablet-pt:text-left"
             >
               <FileText class="h-5 w-5 flex-none" aria-hidden="true" />
               <span class="min-w-0 flex-1 self-stretch tablet-pt:self-auto">{{ lines[3] }}</span>
-              <AppButton :href="formUrl" variant="solid">
-                {{ $t('page.contact.info-card.booking.form') }} →
+              <AppButton :href="formUrl" variant="solid" class="!whitespace-normal text-center">
+                {{ $t('common.open-contact-form') }}
+                <ExternalLink class="ml-1.5 h-[14px] w-[14px] flex-none" aria-hidden="true" />
               </AppButton>
             </div>
           </div>

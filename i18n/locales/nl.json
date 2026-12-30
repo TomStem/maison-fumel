@@ -12,6 +12,7 @@
         "menu": "Menu"
     },
     "common": {
+        "open-contact-form": "Open contactformulier",
         "check-availability": "Bekijk beschikbaarheid",
         "all-photos": "Alle foto's",
         "lightbox": {
@@ -22,6 +23,33 @@
             "error": "Deze foto kan niet worden geladen",
             "go-to-photo": "Ga naar foto {number}",
             "categories": "Categorieën"
+        }
+    },
+    "seo": {
+        "home": {
+            "title": "Le Petit Wren – Vakantiehuis met privézwembad in Fumel",
+            "description": "Vakantiehuis Le Petit Wren in Fumel, Lot-et-Garonne: plaats voor 8 gasten, 4 slaapkamers, 2 badkamers, privézwembad en een omheinde tuin van 4.000 m²."
+        },
+        "the-house": {
+            "description": "Ontdek Le Petit Wren: 4 slaapkamers, 2 badkamers, ruime keuken met eetkamer, privézwembad met poolhouse en een omheinde tuin van 4.000 m² in Fumel."
+        },
+        "photos": {
+            "description": "Bekijk foto's van vakantiehuis Le Petit Wren in Fumel: het huis, de slaapkamers, het privézwembad, de tuin en de omgeving in Lot-et-Garonne."
+        },
+        "area": {
+            "description": "De omgeving van Le Petit Wren in Fumel, Lot-et-Garonne: wijnen van Cahors, markten, bastide-dorpen, kastelen, fietsen, wandelen, kanoën en golf."
+        },
+        "practical-information": {
+            "description": "Praktische informatie over Le Petit Wren in Fumel: reisinformatie met auto of vliegtuig (Bergerac, Toulouse, Bordeaux), het zwembad en het poolhouse."
+        },
+        "book-now": {
+            "description": "Boek vakantiehuis Le Petit Wren in Fumel voor maximaal 8 gasten. Bekijk de beschikbaarheid en reserveer via Agence Sud'Arrange."
+        },
+        "contact": {
+            "description": "Vragen over Le Petit Wren in Fumel of over boeken? Neem contact op met Agence Sud'Arrange via telefoon, e-mail of het contactformulier."
+        },
+        "privacy-policy": {
+            "description": "Privacybeleid van Le Petit Wren, vakantiewoning in Fumel: welke gegevens worden verwerkt als u de website bezoekt of contact opneemt."
         }
     },
     "page": {
@@ -265,6 +293,26 @@
             }
         },
         "area": {
+            "map": {
+                "label": "Kaart van de omgeving van Le Petit Wren",
+                "house": "Le Petit Wren",
+                "hour": "u",
+                "on-the-way": "Onderweg: {places}",
+                "show-all": "Toon alles",
+                "hint": "Klik op de kaart om met het scrollwiel te zoomen",
+                "read-more": "Lees meer op Wikipedia",
+                "read-more-lang": "Lees meer op Wikipedia ({lang})",
+                "photo": "Foto"
+            },
+            "sights": {
+                "Q22939868": "Kasteel van Lavercantière, vanaf de 17e eeuw herbouwd op de fundamenten van een middeleeuwse burcht. Het bouwplan is nooit voltooid. Sinds 1991 beschermd als historisch monument.",
+                "Q17778625": "Romaanse kerk uit de 12e eeuw in het gehucht Milhac bij Blanquefort-sur-Briolance, ooit onderdeel van een priorij. Binnen zijn kapitelen met dennenappels en twee duiven die uit één kelk drinken. Sinds 1925 beschermd als historisch monument.",
+                "Q3580341": "Katholieke dorpskerk in Aigueparse (gemeente Mazeyrolles), in de Dordogne. Sinds 1940 beschermd als historisch monument.",
+                "Q18342583": "Kerk van Cuzorn, rond 1100 gebouwd als bedevaartskerk voor Sint-Julianus van Brioude. Ze heeft een enkel schip, een halfronde apsis en een dwarsschip met twee kleine apsissen. De klokkentoren met portaal is van 1879-1880.",
+                "Q2969975": "Kasteel uit de 15e eeuw, in de renaissance verbouwd: een rechthoekig hoofdgebouw met ronde torens met mezekouwen en een vierkante donjon, omgeven door een park. Het heerlijkheidsgoed werd in 1616 door Lodewijk XIII tot markiezaat verheven. Sinds 1925 beschermd monument.",
+                "Q5118792": "Kasteel in Salviac, gebouwd op een middeleeuws adelshuis uit de 13e eeuw en rond 1500 verbouwd rond een ronde trappentoren. Het is beschermd monument sinds 1962. Volgens de beschikbare bron is het privébezit en niet open voor publiek: alleen van buiten te bekijken.",
+                "Q22939842": "Kasteel van Thégra, in de tweede helft van de 15e eeuw herbouwd: een rechthoekig hoofdgebouw met drie ronde torens, waarvan één een wenteltrap bevat. Het was van 1574 tot 1580 een protestants bolwerk. In de 18e eeuw is het opnieuw verbouwd."
+            },
             "info-card": {
                 "the-area": {
                     "links-header": "Websites met informatie over Fumel en omgeving:",
@@ -272,7 +320,6 @@
                     "content": "Fumel ligt in het hart van het zuidwesten van Frankrijk, op de grens van de departementen Lot-et-Garonne en de Dordogne, een regio die bekendstaat om haar rust, ruimte en authentieke Franse sfeer. Hier vindt u glooiende heuvels, zonovergoten wijngaarden, middeleeuwse bastide-dorpen en uitgestrekte natuur, ver weg van het massatoerisme maar met alles binnen handbereik voor een heerlijke vakantie. {newline} De omgeving van Fumel is ideaal voor liefhebbers van wandelen en fietsen. Kleine landweggetjes voeren langs zonnebloemvelden, pruimenboomgaarden en charmante dorpen met gezellige markten en terrasjes. In de zomer bruist de regio van de brocantes, avondmarkten en lokale festivals waar u kunt genieten van streekproducten, muziek en de ontspannen Franse levensstijl. {newline} Ook voor cultuurliefhebbers is er volop te ontdekken. In de directe omgeving liggen prachtige bastide-dorpen met smalle straatjes, historische pleinen en indrukwekkende kastelen. Bezoek lokale markten met foie gras, walnoten, kazen en wijnen uit de regio, of strijk neer op een terras voor een lange lunch in de zon. {newline} De rivier de Lot biedt volop mogelijkheden voor recreatie: kanoën, vissen of simpelweg ontspannen aan het water. Daarnaast zijn er diverse golfbanen, wijndomeinen en schilderachtige routes voor dagtochten door de departementen Lot-et-Garonne, Dordogne en de Lot. {newline} {links} {newLine} {footer}"
                 },
                 "chateau-de-bonaguil": {
-                    "badge": "5 minuten",
                     "header": "Chateau de Bonaguil",
                     "content": "Kasteel Bonaguil ligt op slechts 5 minuten van Le Petit Wren. Vanaf de top van een rotsachtige uitloper domineert dit kasteel met middeleeuwse dorp de vallei. Het vormt een uniek combinatie van indrukwekkende proporties en in een opmerkelijk goede staat. Tijdens een rondleiding of op eigen gelegenheid zal Bonaguil u onderdompelen in de middeleeuwse geschiedenis."
                 },
@@ -445,8 +492,7 @@
             "info-card": {
                 "booking": {
                     "header": "Boekingen",
-                    "content": "Voor het maken van een reservering of voor specifieke vragen over de woning, kunt u gebruikmaken van het contactformulier op de website van Agence Sud'Arrange.",
-                    "link": "Klik hier om naar het contactformulier te gaan"
+                    "content": "Voor het maken van een reservering of voor specifieke vragen over de woning, kunt u gebruikmaken van het contactformulier op de website van Agence Sud'Arrange."
                 }
             },
             "periods": {
@@ -484,15 +530,14 @@
             "info-card": {
                 "booking": {
                     "header": "Voor vragen over de woning en boekingen",
-                    "content": "Agence Sud'Arrange {newline} Telefoon : + 33 658 31 66 63 {newline} {mailto} {newline} Contactformulier {form}",
-                    "form": "klik hier"
+                    "content": "Agence Sud'Arrange {newline} Telefoon : + 33 658 31 66 63 {newline} {mailto} {newline} Contactformulier {form}"
                 }
             }
         },
         "privacy-policy": {
             "intro": "Le Petit Wren is een vakantiewoning in Fumel (Frankrijk). Uw privacy vinden wij belangrijk. Op deze pagina leest u welke gegevens worden verwerkt als u deze website bezoekt of contact met ons opneemt.",
             "visitWebsiteHeader": "Bezoek aan de website",
-            "visitWebsiteContent": "Wij volgen u niet: deze website gebruikt geen statistieken, advertenties of trackingsoftware, en u hoeft geen account aan te maken of gegevens in te vullen. De partij die de website host, kan technische gegevens zoals uw IP-adres verwerken om de website te tonen en te beveiligen.",
+            "visitWebsiteContent": "Wij volgen u niet: deze website gebruikt geen statistieken, advertenties of trackingsoftware, en u hoeft geen account aan te maken of gegevens in te vullen. De partij die de website host, kan technische gegevens zoals uw IP-adres verwerken om de website te tonen en te beveiligen. Op de pagina Omgeving worden kaartbeelden geladen van OpenStreetMap; die partij ontvangt daarbij uw IP-adres.",
             "emailContactHeader": "Contact per e-mail",
             "emailContactContent": "Stuurt u een e-mail naar {mailto}, dan gebruiken wij uw naam, e-mailadres en de inhoud van uw bericht alleen om uw vraag te beantwoorden. Wij bewaren deze gegevens niet langer dan daarvoor nodig is, tenzij de wet een langere termijn voorschrijft.",
             "externalHeader": "Boekingen en externe websites",
